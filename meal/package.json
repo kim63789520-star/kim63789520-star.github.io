@@ -1,0 +1,9 @@
+{
+  "name": "meal-calendar",
+  "private": true,
+  "type": "module",
+  "description": "부부가 함께 쓰는 식단 달력 (Netlify Functions + Netlify Blobs)",
+  "dependencies": {
+    "@netlify/blobs": "11.1.4"
+  }
+}

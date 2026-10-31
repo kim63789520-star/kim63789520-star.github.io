@@ -1,0 +1,20 @@
+# 식단 달력 — Netlify 사이트 설정
+# Netlify에서 이 저장소를 연결할 때 "Base directory"를 meal 로 지정하면 이 파일이 쓰여요.
+[build]
+  publish = "public"
+  command = "echo '빌드 단계 없음'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Referrer-Policy = "no-referrer"
