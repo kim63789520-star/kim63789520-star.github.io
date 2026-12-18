@@ -419,6 +419,15 @@
   .plan-light .plan-foot{color:#94A3B8;}
   .plan-pro .plan-foot{color:var(--muted);}
   .plan .btn{width:100%;}
+  .plan-sample-link{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    margin:12px auto 0; font-size:13px; font-weight:700; color:#BFDBFE;
+    text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(147,197,253,.45);
+    transition:color .2s ease;
+  }
+  .plan-sample-link:hover{color:#fff;}
+  .plan-sample-link .arr{display:inline-block; transition:transform .2s ease;}
+  .plan-sample-link:hover .arr{transform:translateX(3px);}
   .plan-pro .badge-best{
     position:absolute; top:-15px; right:24px; z-index:2;
     background:linear-gradient(135deg,#3182F6,#1D4ED8); color:#fff;
@@ -839,6 +848,7 @@
           <li>무료 호스팅 세팅</li>
         </ul>
         <button type="button" class="btn btn-outline-light js-plan" data-plan="라이트 (9.9만 원)">라이트로 상담 신청하기</button>
+        <a class="plan-sample-link" href="sample-light.html">라이트 샘플 미리보기 <span class="arr">→</span></a>
         <p class="plan-foot">VAT 별도 · 현금영수증 발행 가능</p>
       </div>
 
