@@ -17,6 +17,7 @@
     바꾸면 됩니다. (첫 번째 카드는 assets/thumb-beauty.png 사용 중)
   ============================================================
 -->
+<script>document.documentElement.className += ' js';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,150 +36,217 @@
     --line:#EAE0D5;
     --white:#fff;
     --shadow:0 4px 20px rgba(60,40,30,.06);
-    --shadow-lg:0 18px 40px rgba(60,40,30,.12);
+    --shadow-lg:0 22px 50px rgba(60,40,30,.13);
     --bar-h:96px;
     --serif:"Noto Serif KR", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth; scroll-padding-top:70px;}
+  html{scroll-behavior:smooth; scroll-padding-top:80px;}
   body{
     margin:0;
     font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-    color:var(--ink); line-height:1.66; background:#EDE5DA;
+    color:var(--ink); line-height:1.66; background:var(--ivory);
     letter-spacing:-0.02em;
     word-break:keep-all; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
   }
   a{color:inherit; text-decoration:none;}
   button{font-family:inherit; letter-spacing:inherit;}
   img{max-width:100%; display:block;}
-  .wrap{
-    max-width:480px; margin:0 auto; background:var(--ivory); min-height:100vh;
-    box-shadow:0 0 80px rgba(60,40,30,.14); position:relative; overflow-x:clip;
-    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  .container{width:100%; max-width:1120px; margin:0 auto; padding:0 20px;}
+  @media (min-width:768px){ .container{padding:0 32px;} }
+
+  .js [data-reveal]{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .72s cubic-bezier(.16,.84,.28,1), transform .72s cubic-bezier(.16,.84,.28,1);
+    transition-delay:var(--d, 0s);
   }
-  @media (max-width:520px){ body{background:var(--ivory);} .wrap{box-shadow:none; width:100%;} }
+  .js [data-reveal].in{opacity:1; transform:none;}
 
   .sample-ribbon{
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    background:var(--ivory); color:var(--muted); font-size:12px; padding:12px 20px;
+    position:sticky; top:0; z-index:95;
+    background:rgba(250,247,242,.88);
+    backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
     border-bottom:1px solid var(--line);
   }
-  .sample-ribbon a{color:var(--terra-dark); font-weight:700;}
-  .sample-ribbon .tag{background:var(--terra-soft); color:var(--terra-deep); font-weight:700; padding:4px 9px; border-radius:999px; font-size:11px;}
+  .sample-ribbon .inner{display:flex; align-items:center; justify-content:space-between; gap:10px; height:52px;}
+  .sample-ribbon a.back{color:var(--terra-dark); font-weight:700; font-size:13px;}
+  .sample-ribbon .r-right{display:flex; align-items:center; gap:12px;}
+  .sample-ribbon .tag{background:var(--terra-soft); color:var(--terra-deep); font-weight:700; padding:4px 10px; border-radius:999px; font-size:11.5px; white-space:nowrap;}
+  .sample-ribbon .make-link{display:none; font-size:12.5px; font-weight:700; color:var(--terra-deep); white-space:nowrap;}
+  .sample-ribbon .make-link:hover{color:var(--terra-dark); text-decoration:underline; text-underline-offset:3px;}
+  @media (min-width:900px){ .sample-ribbon .make-link{display:inline-flex; align-items:center; gap:4px;} }
 
   /* 히어로 */
   .hero{
-    position:relative; color:var(--ink); padding:32px 20px 34px; overflow:hidden;
+    position:relative; color:var(--ink); padding:40px 0 52px; overflow:hidden;
     background:
-      radial-gradient(420px 300px at 100% 0%, rgba(192,122,104,.16), transparent 70%),
-      radial-gradient(340px 260px at -8% 46%, rgba(226,201,168,.30), transparent 70%),
+      radial-gradient(720px 520px at 92% 0%, rgba(192,122,104,.17), transparent 70%),
+      radial-gradient(600px 460px at -8% 46%, rgba(226,201,168,.34), transparent 70%),
       var(--ivory);
   }
   .hero .blob{
-    position:absolute; width:220px; height:220px; border-radius:50%;
-    border:1px solid rgba(192,122,104,.18); right:-80px; top:-70px; pointer-events:none;
+    position:absolute; width:320px; height:320px; border-radius:50%;
+    border:1px solid rgba(192,122,104,.18); right:-90px; top:-90px; pointer-events:none;
   }
-  .hero .blob.b2{width:320px; height:320px; right:-130px; top:-120px; opacity:.6;}
-  .hero > *{position:relative; z-index:1;}
+  .hero .blob.b2{width:480px; height:480px; right:-170px; top:-170px; opacity:.6;}
+  .hero-grid{position:relative; z-index:1; display:grid; gap:34px; align-items:center;}
   .badge{
-    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700;
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;
     background:#fff; color:var(--terra-dark); border:1px solid var(--line);
-    border-radius:999px; padding:6px 12px; margin-bottom:16px; box-shadow:var(--shadow);
+    border-radius:999px; padding:7px 13px; margin-bottom:16px; box-shadow:var(--shadow);
   }
   .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--terra);}
   .hero h1{
     font-family:var(--serif);
-    font-size:31px; line-height:1.34; margin:0 0 12px; font-weight:600; letter-spacing:-.035em; color:var(--ink);
+    font-size:36px; line-height:1.3; margin:0 0 14px; font-weight:600; letter-spacing:-.035em; color:var(--ink);
   }
   .hero h1 .discount{
-    display:inline-block; font-family:var(--serif); font-size:52px; line-height:1; color:var(--terra);
-    letter-spacing:-.04em; font-weight:700; vertical-align:-2px; margin-right:2px;
+    display:inline-block; font-family:var(--serif); font-size:60px; line-height:1; color:var(--terra);
+    letter-spacing:-.04em; font-weight:700; vertical-align:-3px; margin-right:2px;
   }
-  .hero p.sub{font-size:14.5px; color:var(--ink-2); margin:12px 0 22px; line-height:1.7;}
+  .hero p.sub{font-size:15px; color:var(--ink-2); margin:0 0 24px; line-height:1.72;}
   .hero p.sub b{color:var(--terra-deep); font-weight:700;}
   .btn{
-    display:flex; align-items:center; justify-content:center; gap:7px;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
     min-height:56px; width:100%; border-radius:16px; border:0; cursor:pointer;
-    font-size:16px; font-weight:700; letter-spacing:-.02em; padding:0 18px; text-align:center;
-    transition:transform .1s ease;
+    font-size:16px; font-weight:700; letter-spacing:-.02em; padding:0 22px; text-align:center;
+    transition:transform .1s ease, box-shadow .2s ease;
   }
   .btn:active{transform:scale(.985);}
   .btn-primary{
     color:#fff; background:linear-gradient(135deg,#CE8B79 0%, var(--terra) 55%, var(--terra-dark) 100%);
-    box-shadow:0 10px 22px rgba(192,122,104,.32), inset 0 1px 0 rgba(255,255,255,.22);
+    box-shadow:0 12px 24px rgba(192,122,104,.32), inset 0 1px 0 rgba(255,255,255,.22);
   }
+  .btn-primary:hover{transform:translateY(-1px);}
   .btn-soft{color:var(--terra-deep); background:#fff; border:1.5px solid #E9D8D0; box-shadow:var(--shadow);}
   .btn-ghost{color:var(--ink-2); background:#F6EFE8; border:1px solid var(--line);}
   .hero-cta{display:grid; gap:10px;}
   .hero-info{display:flex; gap:7px; margin-top:16px; flex-wrap:wrap;}
-  .hero-info span{font-size:11.5px; font-weight:600; color:var(--ink-2); background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:999px; padding:6px 11px;}
+  .hero-info span{font-size:12px; font-weight:600; color:var(--ink-2); background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:999px; padding:7px 12px;}
 
   .hero-visual{
-    margin:18px 0 0; border-radius:24px; overflow:hidden;
+    position:relative; border-radius:30px; overflow:hidden;
     border:1px solid var(--line); background:var(--ivory-2);
-    box-shadow:var(--shadow-lg);
+    box-shadow:var(--shadow-lg); max-width:480px; margin:0 auto; width:100%;
   }
   .hero-visual img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center 52%;}
-
-  section{padding:48px 20px 24px;}
-  .kicker{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.02em; color:var(--terra-dark); background:var(--terra-soft); padding:5px 11px; border-radius:999px; margin-bottom:12px;}
-  .kicker.dark{color:#fff; background:var(--terra-deep);}
-  h2{font-family:var(--serif); font-size:26px; line-height:1.38; margin:0 0 10px; font-weight:600; letter-spacing:-.03em; color:var(--ink);}
-  .sec-desc{font-size:14px; color:var(--muted); margin:0; line-height:1.7;}
-  .sec-desc b{color:var(--terra-dark); font-weight:700;}
-
-  /* 메뉴표 */
-  #menu{background:#fff; margin-top:8px; padding-top:46px; padding-bottom:30px;}
-  .menu-card{background:var(--ivory); border:1px solid var(--line); border-radius:24px; padding:6px; box-shadow:var(--shadow);}
-  .menu-item{
-    display:flex; align-items:center; gap:12px; padding:14px 12px; border-radius:16px; transition:background .15s;
+  .hero-float{
+    position:absolute; left:16px; bottom:16px;
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(60,40,30,.08); border-radius:999px; padding:8px 14px;
+    font-size:12px; font-weight:700; color:var(--terra-deep); box-shadow:0 10px 24px rgba(60,40,30,.14);
   }
+  .hero-float::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--terra);}
+
+  @media (min-width:960px){
+    .hero{padding:84px 0 92px;}
+    .hero-grid{grid-template-columns:1.02fr .98fr; gap:60px;}
+    .hero h1{font-size:56px; line-height:1.22;}
+    .hero h1 .discount{font-size:96px;}
+    .hero p.sub{font-size:18px; margin-bottom:30px;}
+    .hero-cta{grid-template-columns:auto auto; justify-content:start; gap:12px;}
+    .hero-cta .btn{width:auto; padding:0 28px;}
+    .hero-info{margin-top:24px; gap:8px;}
+    .hero-info span{font-size:12.5px; padding:8px 14px;}
+    .hero-visual{margin:0 0 0 auto; max-width:470px; border-radius:36px;}
+  }
+
+  section{position:relative;}
+  .sec{padding:60px 0;}
+  @media (min-width:960px){ .sec{padding:100px 0;} }
+  .sec.bg{background:var(--ivory);}
+  .sec.white{background:#fff;}
+  .sec.dark{background:#3A2A24; color:#fff; overflow:hidden;}
+  .sec-head{margin-bottom:24px;}
+  @media (min-width:960px){ .sec-head{margin-bottom:42px;} }
+  .kicker{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.02em; color:var(--terra-dark); background:var(--terra-soft); padding:6px 13px; border-radius:999px; margin-bottom:13px;}
+  .kicker.dark{color:#fff; background:var(--terra-deep);}
+  h2{font-family:var(--serif); font-size:29px; line-height:1.34; margin:0 0 11px; font-weight:600; letter-spacing:-.035em; color:var(--ink);}
+  .sec-desc{font-size:15px; color:var(--muted); margin:0; line-height:1.72; max-width:640px;}
+  .sec-desc b{color:var(--terra-dark); font-weight:700;}
+  @media (min-width:960px){ h2{font-size:42px;} .sec-desc{font-size:17px;} }
+
+  /* 메뉴표 — 좌 제목 / 우 메뉴카드 */
+  .menu-layout{display:grid; gap:24px; align-items:start;}
+  @media (min-width:960px){ .menu-layout{grid-template-columns:.82fr 1.18fr; gap:64px;} .menu-layout .sec-head{position:sticky; top:96px; margin-bottom:0;} }
+  .menu-card{background:var(--ivory); border:1px solid var(--line); border-radius:26px; padding:8px; box-shadow:var(--shadow);}
+  .menu-item{
+    display:flex; align-items:center; gap:12px; padding:16px 14px; border-radius:18px; transition:background .15s;
+  }
+  .menu-item:hover{background:#fff;}
   .menu-item + .menu-item{border-top:1px dashed #E8DCD0;}
   .menu-item .m-body{flex:1; min-width:0;}
-  .menu-item .m-name{font-size:14.5px; font-weight:700; letter-spacing:-.02em; line-height:1.42; color:var(--ink);}
+  .menu-item .m-name{font-size:15.5px; font-weight:700; letter-spacing:-.02em; line-height:1.42; color:var(--ink);}
   .menu-item .m-name .hot{font-size:9.5px; font-weight:700; color:#fff; background:var(--terra); border-radius:5px; padding:1px 5px; margin-left:5px; vertical-align:2px;}
-  .menu-item .m-desc{font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.48;}
+  .menu-item .m-desc{font-size:12px; color:var(--muted); margin-top:2px; line-height:1.48;}
   .menu-item .m-price{text-align:right; flex:0 0 auto;}
-  .menu-item .m-old{display:block; font-size:11px; color:#B9A69A; text-decoration:line-through; font-weight:600;}
-  .menu-item .m-now{font-size:16.5px; font-weight:800; color:var(--terra-dark); letter-spacing:-.03em; line-height:1.25;}
+  .menu-item .m-old{display:block; font-size:11.5px; color:#B9A69A; text-decoration:line-through; font-weight:600;}
+  .menu-item .m-now{font-size:18px; font-weight:800; color:var(--terra-dark); letter-spacing:-.03em; line-height:1.25;}
   .menu-item .m-pick{
     flex:0 0 auto; border:1px solid var(--terra); color:var(--terra-dark); background:#fff;
-    font-size:11.5px; font-weight:700; border-radius:10px; padding:8px 9px; cursor:pointer; line-height:1.2;
+    font-size:12px; font-weight:700; border-radius:10px; padding:9px 11px; cursor:pointer; line-height:1.2;
   }
+  .menu-item .m-pick:hover{background:var(--terra); color:#fff;}
   .menu-item .m-pick:active{background:var(--terra); color:#fff;}
-  .menu-note{font-size:11px; color:#A6958A; margin:12px 0 0; line-height:1.65;}
+  .menu-note{font-size:11.5px; color:#A6958A; margin:14px 0 0; line-height:1.65;}
+  @media (min-width:960px){
+    .menu-item{padding:22px 20px; gap:16px;}
+    .menu-item .m-name{font-size:17.5px;}
+    .menu-item .m-desc{font-size:13.5px;}
+    .menu-item .m-now{font-size:22px;}
+    .menu-item .m-old{font-size:12.5px;}
+    .menu-item .m-pick{font-size:13px; padding:11px 14px;}
+  }
 
   /* 분위기 포인트 */
-  .mood-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .mood-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (min-width:960px){ .mood-grid{grid-template-columns:repeat(4,1fr); gap:18px;} }
   .mood{
-    border-radius:20px; overflow:hidden; position:relative; min-height:148px;
-    display:flex; flex-direction:column; justify-content:flex-end; padding:13px; color:#fff;
-    box-shadow:var(--shadow);
+    border-radius:22px; overflow:hidden; position:relative; min-height:158px;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:15px; color:#fff;
+    box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease;
   }
+  .mood:hover{transform:translateY(-5px); box-shadow:var(--shadow-lg);}
   .mood.m1{background:linear-gradient(180deg, rgba(42,33,28,0) 22%, rgba(42,33,28,.72) 100%), url("assets/thumb-beauty.png") center/cover no-repeat;}
   .mood.m2{background:linear-gradient(180deg, rgba(42,33,28,0) 10%, rgba(60,36,28,.55) 100%), linear-gradient(140deg,#D8B7A8,#A97963);}
   .mood.m3{background:linear-gradient(180deg, rgba(42,33,28,0) 10%, rgba(42,33,28,.5) 100%), linear-gradient(140deg,#CBBBAE,#8B7A6C);}
   .mood.m4{background:linear-gradient(180deg, rgba(42,33,28,0) 10%, rgba(60,36,28,.5) 100%), linear-gradient(140deg,#E2C9A8,#B58856);}
-  .mood .m-ico{position:absolute; right:12px; top:11px; font-size:22px; opacity:.95;}
-  .mood .m-num{font-size:10px; font-weight:700; opacity:.9; letter-spacing:.12em; margin-bottom:2px;}
-  .mood .m-title{font-family:var(--serif); font-size:14.5px; font-weight:600; letter-spacing:-.02em; line-height:1.4; text-shadow:0 1px 8px rgba(0,0,0,.22);}
-  .mood .m-sub{font-size:10.5px; opacity:.92; margin-top:2px; line-height:1.45;}
-  .mood-note{font-size:11px; color:#A6958A; margin:12px 0 0; line-height:1.6;}
+  .mood .m-ico{position:absolute; right:14px; top:13px; font-size:24px; opacity:.95;}
+  .mood .m-num{font-size:10px; font-weight:700; opacity:.9; letter-spacing:.12em; margin-bottom:3px;}
+  .mood .m-title{font-family:var(--serif); font-size:15px; font-weight:600; letter-spacing:-.02em; line-height:1.4; text-shadow:0 1px 8px rgba(0,0,0,.22);}
+  .mood .m-sub{font-size:11px; opacity:.92; margin-top:3px; line-height:1.45;}
+  .mood-note{font-size:11.5px; color:#A6958A; margin:14px 0 0; line-height:1.6;}
+  @media (min-width:960px){
+    .mood{min-height:290px; padding:24px; border-radius:26px;}
+    .mood .m-ico{font-size:30px; right:20px; top:18px;}
+    .mood .m-num{font-size:11.5px;}
+    .mood .m-title{font-size:21px;}
+    .mood .m-sub{font-size:13px;}
+  }
 
   /* 후기 */
+  .review-grid{display:grid; gap:14px;}
+  @media (min-width:760px){ .review-grid{grid-template-columns:1fr 1fr; gap:20px;} }
   .review{
-    background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px 16px; margin-bottom:10px;
-    box-shadow:var(--shadow);
+    background:#fff; border:1px solid var(--line); border-radius:22px; padding:20px 20px;
+    box-shadow:var(--shadow); transition:transform .2s ease, box-shadow .25s ease;
   }
-  .review .r-top{display:flex; align-items:center; gap:6px; margin-bottom:6px;}
-  .review .stars{color:#D9A05B; font-size:12px; letter-spacing:1px;}
-  .review .r-who{font-size:11px; color:var(--muted); font-weight:600;}
-  .review p{font-size:13px; margin:0; line-height:1.65; color:var(--ink-2);}
-  .review .r-tag{font-size:10.5px; font-weight:700; color:var(--terra-dark); background:var(--terra-soft); border-radius:6px; padding:2px 7px; display:inline-block; margin-top:9px;}
+  .review:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .review .r-top{display:flex; align-items:center; gap:6px; margin-bottom:7px; flex-wrap:wrap;}
+  .review .stars{color:#D9A05B; font-size:12.5px; letter-spacing:1px;}
+  .review .r-who{font-size:11.5px; color:var(--muted); font-weight:600;}
+  .review p{font-size:14px; margin:0; line-height:1.7; color:var(--ink-2);}
+  .review .r-tag{font-size:10.5px; font-weight:700; color:var(--terra-dark); background:var(--terra-soft); border-radius:6px; padding:2px 7px; display:inline-block; margin-top:10px;}
+  @media (min-width:960px){ .review{padding:28px 26px;} .review p{font-size:15.5px;} }
 
   /* 예약 폼 */
-  #book{background:linear-gradient(180deg,#F4ECE4 0%, #EFE4D9 100%); margin-top:40px; padding-top:46px; padding-bottom:34px;}
-  .form-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:20px 18px; box-shadow:var(--shadow);}
+  .book-grid{display:grid; gap:26px; align-items:start;}
+  @media (min-width:960px){ .book-grid{grid-template-columns:.86fr 1.14fr; gap:64px;} .book-grid .sec-head{position:sticky; top:96px; margin-bottom:0;} }
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:26px; padding:22px 18px; box-shadow:var(--shadow-lg);}
+  @media (min-width:960px){ .form-card{padding:32px 30px;} }
   .field{margin-bottom:14px;}
   .field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:6px;}
   .field .req{color:#D2564A;}
@@ -193,32 +261,32 @@
     background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
   }
   .field input:focus, .field select:focus{border-color:var(--terra); box-shadow:0 0 0 4px rgba(192,122,104,.15);}
-  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .agree{display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:var(--ink-2); line-height:1.55; margin:2px 0 14px;}
   .agree input{flex:0 0 18px; width:18px; height:18px; margin:2px 0 0; accent-color:var(--terra);}
   .agree b{font-weight:700; color:var(--ink);}
   .agree .sub{display:block; font-size:11px; color:#A6958A; margin-top:2px; line-height:1.55;}
   .form-err{font-size:12.5px; color:#D2564A; font-weight:700; margin:0 0 10px;}
-  .result{background:#fff; border:1.5px solid var(--terra); border-radius:22px; padding:22px 16px; text-align:center; box-shadow:var(--shadow);}
-  .result .r-ok{width:46px; height:46px; border-radius:50%; background:var(--terra-soft); display:grid; place-items:center; margin:0 auto 10px; font-size:23px;}
-  .result strong{display:block; font-size:17px; font-weight:800; margin-bottom:5px; letter-spacing:-.03em; color:var(--ink);}
-  .result p{font-size:12.8px; color:var(--muted); margin:0 0 13px; line-height:1.6;}
+  .result{background:#fff; border:1.5px solid var(--terra); border-radius:24px; padding:26px 18px; text-align:center; box-shadow:var(--shadow);}
+  .result .r-ok{width:48px; height:48px; border-radius:50%; background:var(--terra-soft); display:grid; place-items:center; margin:0 auto 10px; font-size:23px;}
+  .result strong{display:block; font-size:18px; font-weight:800; margin-bottom:5px; letter-spacing:-.03em; color:var(--ink);}
+  .result p{font-size:13px; color:var(--muted); margin:0 0 13px; line-height:1.6;}
   .result .r-btns{display:grid; gap:8px;}
   .result .btn{min-height:50px; font-size:14.5px; border-radius:14px;}
   .result-preview{text-align:left; font-size:11.5px; color:var(--ink-2); background:#FAF6F1; border-radius:12px; padding:12px; white-space:pre-wrap; margin-top:14px !important; line-height:1.58;}
 
-  .info-box{background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px 16px; margin-top:12px; box-shadow:var(--shadow);}
-  .info-box .i-row{display:flex; gap:9px; font-size:12.5px; padding:7px 0; line-height:1.6;}
+  .info-box{background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 18px; margin-top:22px; box-shadow:var(--shadow);}
+  .info-box .i-row{display:flex; gap:9px; font-size:13px; padding:9px 0; line-height:1.6;}
   .info-box .i-row + .i-row{border-top:1px dashed var(--line);}
-  .info-box .i-row b{flex:0 0 60px; color:var(--terra-dark); font-weight:700;}
+  .info-box .i-row b{flex:0 0 64px; color:var(--terra-dark); font-weight:700;}
   .info-box .i-row span{color:var(--ink-2);}
 
-  footer{background:#3A2A24; color:#C4B2A7; font-size:11.5px; line-height:1.75; padding:28px 20px 28px;}
+  footer{background:#3A2A24; color:#C4B2A7; font-size:12px; line-height:1.8; padding:38px 0 34px;}
   footer b{color:#fff; font-weight:800;}
   footer p{margin:0 0 6px;}
-  footer .f-line{height:1px; background:rgba(255,255,255,.11); margin:13px 0;}
+  footer .f-line{height:1px; background:rgba(255,255,255,.11); margin:16px 0;}
 
-  /* 하단 플로팅 바 */
+  /* 모바일 하단 플로팅 바 */
   .bottom-bar{
     position:fixed; left:50%; transform:translateX(-50%);
     bottom:calc(10px + env(safe-area-inset-bottom, 0px));
@@ -237,234 +305,268 @@
   .bar-btn.primary{background:linear-gradient(135deg,#CE8B79 0%, var(--terra) 55%, var(--terra-dark) 100%); color:#fff; font-size:14px; font-weight:800; box-shadow:0 6px 16px rgba(192,122,104,.34);}
   .bar-btn.primary .b-ico{display:none;}
 
-  @media (max-width:360px){ .field-row{grid-template-columns:1fr;} .hero h1{font-size:27px;} .hero h1 .discount{font-size:44px;} h2{font-size:23px;} }
-  @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto !important; transition:none !important;} }
+  @media (min-width:960px){
+    body{padding-bottom:0;}
+    .bottom-bar{display:none;}
+  }
+  @media (max-width:360px){ .field-row{grid-template-columns:1fr;} .hero h1{font-size:29px;} .hero h1 .discount{font-size:48px;} h2{font-size:25px;} }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto !important; transition:none !important;}
+    .js [data-reveal]{opacity:1 !important; transform:none !important;}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="sample-ribbon">
-    <a href="index.html#samples">← 샘플 목록</a>
-    <span class="tag">샘플 랜딩 · 뷰티·네일</span>
+<div class="sample-ribbon">
+  <div class="container inner">
+    <a class="back" href="index.html#samples">← 샘플 목록</a>
+    <div class="r-right">
+      <span class="tag">샘플 랜딩 · 뷰티·네일</span>
+      <a class="make-link" href="index.html#contact">이런 랜딩 만들기 →</a>
+    </div>
   </div>
+</div>
 
-  <!-- 히어로 -->
-  <section class="hero">
-    <span class="blob" aria-hidden="true"></span>
-    <span class="blob b2" aria-hidden="true"></span>
-    <span class="badge"><span class="dot"></span>12월 첫 방문 한정 · 1:1 예약제</span>
-    <h1>12월 첫 방문<br><span class="discount">30%</span> 체험가</h1>
-    <p class="sub">젤네일 · 속눈썹 펌 · 피부관리 · 왁싱<br><b>첫 방문 고객님께</b> 12월 한 달만 이 가격으로 모십니다.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" id="heroKakao" href="#book">💬 카톡으로 예약하기</a>
-      <a class="btn btn-soft" href="#menu">시술 메뉴표 보기 ↓</a>
+<!-- 히어로 -->
+<section class="hero">
+  <span class="blob" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span>12월 첫 방문 한정 · 1:1 예약제</span>
+      <h1>12월 첫 방문<br><span class="discount">30%</span> 체험가</h1>
+      <p class="sub">젤네일 · 속눈썹 펌 · 피부관리 · 왁싱<br><b>첫 방문 고객님께</b> 12월 한 달만 이 가격으로 모십니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" id="heroKakao" href="#book">💬 카톡으로 예약하기</a>
+        <a class="btn btn-soft" href="#menu">시술 메뉴표 보기 ↓</a>
+      </div>
+      <div class="hero-info">
+        <span>⏰ 매일 10:00~20:00</span>
+        <span>🚫 일요일 휴무</span>
+        <span>📍 ○○역 2번 출구 도보 3분</span>
+      </div>
     </div>
-    <div class="hero-info">
-      <span>⏰ 매일 10:00~20:00</span>
-      <span>🚫 일요일 휴무</span>
-      <span>📍 ○○역 2번 출구 도보 3분</span>
-    </div>
-    <figure class="hero-visual">
+    <figure class="hero-visual" data-reveal>
       <img src="assets/thumb-beauty.png" alt="따뜻한 아이보리 톤의 네일·스킨케어 감성 사진" width="1024" height="1024" loading="eager">
+      <figcaption class="hero-float">웜톤 인테리어 · 1:1 예약제</figcaption>
     </figure>
-  </section>
+  </div>
+</section>
 
-  <!-- 메뉴표 -->
-  <section id="menu">
-    <div class="sec-head" style="margin-bottom:18px;">
+<!-- 메뉴표 -->
+<section id="menu" class="sec white">
+  <div class="container menu-layout">
+    <div class="sec-head" data-reveal>
       <span class="kicker">12월 첫 방문 메뉴</span>
       <h2>가격이 투명한<br>시술 메뉴표</h2>
       <p class="sec-desc">마음에 드는 시술 옆 <b>예약</b> 버튼을 누르면 예약 폼에 자동으로 담깁니다.</p>
+      <p class="menu-note" style="margin-top:18px;">※ 첫 방문 고객 1인 1회 한정 · 현금/카드 동일가 · 추가 연장 시 별도 안내 · 예약금 없음</p>
     </div>
 
-    <div class="menu-card">
-      <div class="menu-item">
-        <div class="m-body">
-          <div class="m-name">젤네일 기본<span class="hot">인기</span></div>
-          <div class="m-desc">큐티클 케어 + 원컬러 · 약 1시간</div>
+    <div data-reveal style="--d:.08s">
+      <div class="menu-card">
+        <div class="menu-item">
+          <div class="m-body">
+            <div class="m-name">젤네일 기본<span class="hot">인기</span></div>
+            <div class="m-desc">큐티클 케어 + 원컬러 · 약 1시간</div>
+          </div>
+          <div class="m-price"><span class="m-old">35,000원</span><span class="m-now">24,500원</span></div>
+          <button type="button" class="m-pick" data-pick="젤네일 기본 (첫 방문 24,500원)">예약</button>
         </div>
-        <div class="m-price"><span class="m-old">35,000원</span><span class="m-now">24,500원</span></div>
-        <button type="button" class="m-pick" data-pick="젤네일 기본 (첫 방문 24,500원)">예약</button>
-      </div>
-      <div class="menu-item">
-        <div class="m-body">
-          <div class="m-name">젤네일 아트</div>
-          <div class="m-desc">원컬러 + 포인트 아트 2손가락 · 약 1시간 20분</div>
+        <div class="menu-item">
+          <div class="m-body">
+            <div class="m-name">젤네일 아트</div>
+            <div class="m-desc">원컬러 + 포인트 아트 2손가락 · 약 1시간 20분</div>
+          </div>
+          <div class="m-price"><span class="m-old">45,000원</span><span class="m-now">31,500원</span></div>
+          <button type="button" class="m-pick" data-pick="젤네일 아트 (첫 방문 31,500원)">예약</button>
         </div>
-        <div class="m-price"><span class="m-old">45,000원</span><span class="m-now">31,500원</span></div>
-        <button type="button" class="m-pick" data-pick="젤네일 아트 (첫 방문 31,500원)">예약</button>
-      </div>
-      <div class="menu-item">
-        <div class="m-body">
-          <div class="m-name">속눈썹 펌<span class="hot">인기</span></div>
-          <div class="m-desc">클리닉 포함 · 자연스러운 C컬 · 약 1시간</div>
+        <div class="menu-item">
+          <div class="m-body">
+            <div class="m-name">속눈썹 펌<span class="hot">인기</span></div>
+            <div class="m-desc">클리닉 포함 · 자연스러운 C컬 · 약 1시간</div>
+          </div>
+          <div class="m-price"><span class="m-old">40,000원</span><span class="m-now">28,000원</span></div>
+          <button type="button" class="m-pick" data-pick="속눈썹 펌 (첫 방문 28,000원)">예약</button>
         </div>
-        <div class="m-price"><span class="m-old">40,000원</span><span class="m-now">28,000원</span></div>
-        <button type="button" class="m-pick" data-pick="속눈썹 펌 (첫 방문 28,000원)">예약</button>
-      </div>
-      <div class="menu-item">
-        <div class="m-body">
-          <div class="m-name">아쿠아 피부관리</div>
-          <div class="m-desc">진정 + 수분 케어 60분</div>
+        <div class="menu-item">
+          <div class="m-body">
+            <div class="m-name">아쿠아 피부관리</div>
+            <div class="m-desc">진정 + 수분 케어 60분</div>
+          </div>
+          <div class="m-price"><span class="m-old">50,000원</span><span class="m-now">35,000원</span></div>
+          <button type="button" class="m-pick" data-pick="아쿠아 피부관리 (첫 방문 35,000원)">예약</button>
         </div>
-        <div class="m-price"><span class="m-old">50,000원</span><span class="m-now">35,000원</span></div>
-        <button type="button" class="m-pick" data-pick="아쿠아 피부관리 (첫 방문 35,000원)">예약</button>
-      </div>
-      <div class="menu-item">
-        <div class="m-body">
-          <div class="m-name">얼굴 왁싱</div>
-          <div class="m-desc">눈썹 정리 + 입술 위 · 약 20분</div>
+        <div class="menu-item">
+          <div class="m-body">
+            <div class="m-name">얼굴 왁싱</div>
+            <div class="m-desc">눈썹 정리 + 입술 위 · 약 20분</div>
+          </div>
+          <div class="m-price"><span class="m-old">20,000원</span><span class="m-now">14,000원</span></div>
+          <button type="button" class="m-pick" data-pick="얼굴 왁싱 (첫 방문 14,000원)">예약</button>
         </div>
-        <div class="m-price"><span class="m-old">20,000원</span><span class="m-now">14,000원</span></div>
-        <button type="button" class="m-pick" data-pick="얼굴 왁싱 (첫 방문 14,000원)">예약</button>
       </div>
     </div>
-    <p class="menu-note">※ 첫 방문 고객 1인 1회 한정 · 현금/카드 동일가 · 추가 연장 시 별도 안내 · 예약금 없음</p>
-  </section>
+  </div>
+</section>
 
-  <!-- 분위기 포인트 -->
-  <section id="mood">
-    <div class="sec-head">
+<!-- 분위기 포인트 -->
+<section id="mood" class="sec bg">
+  <div class="container">
+    <div class="sec-head" data-reveal>
       <span class="kicker">분위기 포인트</span>
       <h2>오시기 전에<br>미리 느껴보세요.</h2>
       <p class="sec-desc">사진 자리는 실제 매장·시술 사진으로 교체되는 부분입니다.</p>
     </div>
     <div class="mood-grid">
-      <div class="mood m1">
+      <div class="mood m1" data-reveal style="--d:.04s">
         <span class="m-ico" aria-hidden="true">💅</span>
         <span class="m-num">POINT 01</span>
         <span class="m-title">웜톤 젤 컬러</span>
         <span class="m-sub">겨울 시즌 신상 컬러 12종</span>
       </div>
-      <div class="mood m2">
+      <div class="mood m2" data-reveal style="--d:.10s">
         <span class="m-ico" aria-hidden="true">👁️</span>
         <span class="m-num">POINT 02</span>
         <span class="m-title">자연스러운 속눈썹 펌</span>
         <span class="m-sub">뭉침 없이 또렷하게</span>
       </div>
-      <div class="mood m3">
+      <div class="mood m3" data-reveal style="--d:.16s">
         <span class="m-ico" aria-hidden="true">🛋️</span>
         <span class="m-num">POINT 03</span>
         <span class="m-title">1:1 프라이빗 룸</span>
         <span class="m-sub">예약제라 기다림 0분</span>
       </div>
-      <div class="mood m4">
+      <div class="mood m4" data-reveal style="--d:.22s">
         <span class="m-ico" aria-hidden="true">🧼</span>
         <span class="m-num">POINT 04</span>
         <span class="m-title">매일 소독 · 위생</span>
         <span class="m-sub">도구 개별 소독 후 사용</span>
       </div>
     </div>
-    <p class="mood-note">※ 위 카드는 샘플용 이미지·컬러 카드이며, 실제 제작 시 매장 사진으로 교체됩니다.</p>
-  </section>
+    <p class="mood-note" data-reveal>※ 위 카드는 샘플용 이미지·컬러 카드이며, 실제 제작 시 매장 사진으로 교체됩니다.</p>
+  </div>
+</section>
 
-  <!-- 후기 -->
-  <section id="reviews">
-    <div class="sec-head">
+<!-- 후기 -->
+<section id="reviews" class="sec white">
+  <div class="container">
+    <div class="sec-head" data-reveal>
       <span class="kicker">첫 방문 후기</span>
       <h2>다녀가신 분들의<br>한마디</h2>
     </div>
-    <div class="review">
-      <div class="r-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="r-who">젤네일 기본 · 20대 손님 (가상 예시)</span></div>
-      <p>“첫 방문 30% 할인받고 젤네일 했어요. 컬러 상담도 꼼꼼하게 해주시고 다음 달도 여기서 받으려고요!”</p>
-      <span class="r-tag">#웜톤젤 #1:1예약</span>
+    <div class="review-grid">
+      <div class="review" data-reveal style="--d:.04s">
+        <div class="r-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="r-who">젤네일 기본 · 20대 손님 (가상 예시)</span></div>
+        <p>“첫 방문 30% 할인받고 젤네일 했어요. 컬러 상담도 꼼꼼하게 해주시고 다음 달도 여기서 받으려고요!”</p>
+        <span class="r-tag">#웜톤젤 #1:1예약</span>
+      </div>
+      <div class="review" data-reveal style="--d:.12s">
+        <div class="r-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="r-who">속눈썹 펌 · 30대 손님 (가상 예시)</span></div>
+        <p>“기다리지 않고 바로 받아서 좋았어요. 펌이 자연스럽게 나와서 출근할 때 화장 시간이 5분 줄었어요.”</p>
+        <span class="r-tag">#속눈썹펌 #기다림0분</span>
+      </div>
     </div>
-    <div class="review">
-      <div class="r-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="r-who">속눈썹 펌 · 30대 손님 (가상 예시)</span></div>
-      <p>“기다리지 않고 바로 받아서 좋았어요. 펌이 자연스럽게 나와서 출근할 때 화장 시간이 5분 줄었어요.”</p>
-      <span class="r-tag">#속눈썹펌 #기다림0분</span>
-    </div>
-    <p class="mood-note">※ 후기는 샘플용 가상 예시입니다.</p>
-  </section>
+    <p class="mood-note" data-reveal>※ 후기는 샘플용 가상 예시입니다.</p>
+  </div>
+</section>
 
-  <!-- 예약 폼 -->
-  <section id="book">
-    <div class="sec-head" style="margin-bottom:18px;">
-      <span class="kicker dark">예약 신청</span>
-      <h2>원하는 날짜와 시술을<br>골라주세요.</h2>
-      <p class="sec-desc">신청 후 <b>확정 문자가 가기 전까지</b>는 예약이 확정되지 않습니다. 1일 내 회신드려요.</p>
+<!-- 예약 폼 -->
+<section id="book" class="sec bg" style="background:linear-gradient(180deg,#F4ECE4 0%, #EFE4D9 100%);">
+  <div class="container book-grid">
+    <div>
+      <div class="sec-head" data-reveal>
+        <span class="kicker dark">예약 신청</span>
+        <h2>원하는 날짜와 시술을<br>골라주세요.</h2>
+        <p class="sec-desc">신청 후 <b>확정 문자가 가기 전까지</b>는 예약이 확정되지 않습니다. 1일 내 회신드려요.</p>
+      </div>
+      <div class="info-box" data-reveal>
+        <div class="i-row"><b>영업시간</b><span>매일 10:00 ~ 20:00 (일요일 휴무)</span></div>
+        <div class="i-row"><b>오시는 길</b><span>○○시 ○○구 ○○로 12, 2층 · ○○역 2번 출구 도보 3분</span></div>
+        <div class="i-row"><b>주차</b><span>건물 뒷편 주차장 30분 무료 (예약 시 안내)</span></div>
+        <div class="i-row"><b>전화</b><span data-fill="phone">010-0000-0000</span></div>
+      </div>
     </div>
 
-    <form class="form-card" id="bookForm" novalidate>
-      <div class="field">
-        <label for="b-name">성함 <span class="req">*</span></label>
-        <input type="text" id="b-name" name="name" placeholder="예: 이하나" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="b-phone">연락처 <span class="req">*</span></label>
-        <input type="tel" id="b-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
-      </div>
-      <div class="field">
-        <label for="b-menu">시술 선택 <span class="req">*</span></label>
-        <select id="b-menu" name="menu" required>
-          <option value="" selected disabled>선택해 주세요</option>
-          <option>젤네일 기본 (첫 방문 24,500원)</option>
-          <option>젤네일 아트 (첫 방문 31,500원)</option>
-          <option>속눈썹 펌 (첫 방문 28,000원)</option>
-          <option>아쿠아 피부관리 (첫 방문 35,000원)</option>
-          <option>얼굴 왁싱 (첫 방문 14,000원)</option>
-          <option>상담 후 결정할게요</option>
-        </select>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="b-date">원하는 날짜 <span class="req">*</span></label>
-          <input type="date" id="b-date" name="date" required>
+    <div data-reveal style="--d:.08s">
+      <form class="form-card" id="bookForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="b-name">성함 <span class="req">*</span></label>
+            <input type="text" id="b-name" name="name" placeholder="예: 이하나" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="b-phone">연락처 <span class="req">*</span></label>
+            <input type="tel" id="b-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
+          </div>
         </div>
         <div class="field">
-          <label for="b-time">원하는 시간 <span class="req">*</span></label>
-          <select id="b-time" name="time" required>
-            <option value="" selected disabled>선택</option>
-            <option>오전 10~12시</option>
-            <option>12~2시</option>
-            <option>2~4시</option>
-            <option>4~6시</option>
-            <option>6~8시</option>
+          <label for="b-menu">시술 선택 <span class="req">*</span></label>
+          <select id="b-menu" name="menu" required>
+            <option value="" selected disabled>선택해 주세요</option>
+            <option>젤네일 기본 (첫 방문 24,500원)</option>
+            <option>젤네일 아트 (첫 방문 31,500원)</option>
+            <option>속눈썹 펌 (첫 방문 28,000원)</option>
+            <option>아쿠아 피부관리 (첫 방문 35,000원)</option>
+            <option>얼굴 왁싱 (첫 방문 14,000원)</option>
+            <option>상담 후 결정할게요</option>
           </select>
         </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="b-date">원하는 날짜 <span class="req">*</span></label>
+            <input type="date" id="b-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="b-time">원하는 시간 <span class="req">*</span></label>
+            <select id="b-time" name="time" required>
+              <option value="" selected disabled>선택</option>
+              <option>오전 10~12시</option>
+              <option>12~2시</option>
+              <option>2~4시</option>
+              <option>4~6시</option>
+              <option>6~8시</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="agree" for="b-agree">
+          <input type="checkbox" id="b-agree" name="agree" required>
+          <span><b>[필수] 개인정보 수집·이용 동의</b>
+            <span class="sub">수집 항목: 성함·연락처·예약 정보 / 이용 목적: 예약 확정 및 안내 / 보유 기간: 예약 완료 후 3개월</span>
+          </span>
+        </label>
+
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">예약 신청하기</button>
+      </form>
+
+      <div class="result" id="result" hidden role="status" aria-live="polite">
+        <div class="r-ok" aria-hidden="true">✅</div>
+        <strong>예약 신청 내용이 준비됐어요!</strong>
+        <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 확정 가능한 시간을 안내드릴게요.</p>
+        <div class="r-btns">
+          <a class="btn btn-primary" id="smsLink" href="#">문자로 예약 신청 보내기</a>
+          <a class="btn btn-ghost" id="kakaoLink" href="#book">카톡으로 예약 문의하기</a>
+          <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
+        </div>
+        <p class="result-preview" id="resultPreview"></p>
       </div>
-
-      <label class="agree" for="b-agree">
-        <input type="checkbox" id="b-agree" name="agree" required>
-        <span><b>[필수] 개인정보 수집·이용 동의</b>
-          <span class="sub">수집 항목: 성함·연락처·예약 정보 / 이용 목적: 예약 확정 및 안내 / 보유 기간: 예약 완료 후 3개월</span>
-        </span>
-      </label>
-
-      <p class="form-err" id="formErr" role="alert" hidden></p>
-      <button class="btn btn-primary" type="submit">예약 신청하기</button>
-    </form>
-
-    <div class="result" id="result" hidden role="status" aria-live="polite">
-      <div class="r-ok" aria-hidden="true">✅</div>
-      <strong>예약 신청 내용이 준비됐어요!</strong>
-      <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 확정 가능한 시간을 안내드릴게요.</p>
-      <div class="r-btns">
-        <a class="btn btn-primary" id="smsLink" href="#">문자로 예약 신청 보내기</a>
-        <a class="btn btn-ghost" id="kakaoLink" href="#book">카톡으로 예약 문의하기</a>
-        <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
-      </div>
-      <p class="result-preview" id="resultPreview"></p>
     </div>
+  </div>
+</section>
 
-    <div class="info-box">
-      <div class="i-row"><b>영업시간</b><span>매일 10:00 ~ 20:00 (일요일 휴무)</span></div>
-      <div class="i-row"><b>오시는 길</b><span>○○시 ○○구 ○○로 12, 2층 · ○○역 2번 출구 도보 3분</span></div>
-      <div class="i-row"><b>주차</b><span>건물 뒷편 주차장 30분 무료 (예약 시 안내)</span></div>
-      <div class="i-row"><b>전화</b><span data-fill="phone">010-0000-0000</span></div>
-    </div>
-  </section>
-
-  <footer>
+<footer>
+  <div class="container">
     <p><b>릴리 네일 & 래쉬</b> · 대표 ○○○</p>
     <p>○○시 ○○구 ○○로 12, 2층 · <span data-fill="phone">010-0000-0000</span></p>
     <div class="f-line"></div>
     <p>※ 본 페이지는 랜딩 제작 샘플입니다. 상호·가격·위치·후기는 모두 예시이며, 실제 매장 정보로 교체됩니다.</p>
-  </footer>
-</div>
+  </div>
+</footer>
 
-<!-- 하단 플로팅 바 -->
+<!-- 모바일 하단 플로팅 바 -->
 <nav class="bottom-bar" aria-label="빠른 예약">
   <a class="bar-btn" id="barNaver" href="#book"><span class="b-ico" aria-hidden="true">🟢</span>네이버 예약</a>
   <a class="bar-btn" id="barKakao" href="#book"><span class="b-ico" aria-hidden="true">💬</span>카톡 예약</a>
@@ -485,6 +587,17 @@ const CONFIG = {
 
   var digits = CONFIG.phone.replace(/[^0-9+]/g, '');
   document.querySelectorAll('[data-fill="phone"]').forEach(function (el) { el.textContent = CONFIG.phone; });
+
+  // 스크롤 리빌
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
 
   var barNaver = document.getElementById('barNaver');
   if (barNaver) {

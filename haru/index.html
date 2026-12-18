@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<title>하루 만에 끝내는 원페이지 랜딩 · 25만 원 | 랜딩하루</title>
-<meta name="description" content="소상공인·보험설계사·1인 사업자용 원페이지 랜딩 제작. 기획·카피·디자인·접수폼 연동까지 하루 만에, 25만 원. 기존 100만 원대 외주 대비 1/4 가격.">
+<title>하루 만에 끝내는 원페이지 랜딩 · 9.9만 원부터 | 랜딩하루</title>
+<meta name="description" content="소상공인·보험설계사·1인 사업자용 원페이지 랜딩 제작. 라이트 9.9만 원 / 풀패키지 25만 원. 기획·카피·디자인·접수폼 연동까지 하루 만에. 기존 100만 원대 외주 대비 최대 1/10 가격.">
 <!--
   ============================================================
   랜딩하루 — 원페이지 랜딩 제작 판매/포트폴리오 페이지
@@ -14,10 +14,11 @@
   1) 연락처·카톡 링크: 아래 <script> 맨 위 CONFIG 만 바꾸면
      페이지 전체(상단바·본문·하단 상담바·문자 링크)에 자동 반영됩니다.
   2) 업체명 "랜딩하루": 본문에서 찾아 바꾸기(Ctrl+H)로 일괄 변경.
-  3) 가격·조건 문구: "25만 원", "VAT 별도", "선금 50%" 로 검색해 수정.
+  3) 가격·조건 문구: "9.9만 원", "25만 원", "VAT 별도" 로 검색해 수정.
   4) 외부 배포 전에는 이 주석은 지워도 됩니다.
   ============================================================
 -->
+<script>document.documentElement.className += ' js';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root{
@@ -25,342 +26,512 @@
     --blue-2:#3182F6;
     --blue-deep:#1D4ED8;
     --blue-soft:#EEF4FF;
-    --ink:#111827;
-    --ink-2:#374151;
-    --muted:#6B7280;
+    --ink:#0B1220;
+    --ink-2:#334155;
+    --muted:#64748B;
     --line:#E5E8EE;
     --bg-soft:#F5F7FA;
+    --dark:#0B1220;
     --card:#FFFFFF;
     --radius:20px;
-    --shadow:0 4px 20px rgba(0,0,0,.06);
-    --shadow-lg:0 18px 44px rgba(17,24,39,.10);
+    --shadow:0 4px 20px rgba(11,18,32,.06);
+    --shadow-lg:0 24px 60px rgba(11,18,32,.12);
     --bar-h:96px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth; scroll-padding-top:70px;}
+  html{scroll-behavior:smooth; scroll-padding-top:84px;}
   body{
     margin:0;
     font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
     color:var(--ink);
-    background:#E9EDF3;
-    line-height:1.62;
+    background:#fff;
+    line-height:1.64;
     letter-spacing:-0.02em;
     -webkit-font-smoothing:antialiased;
     word-break:keep-all;
     overflow-x:hidden;
+    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
   }
   a{color:inherit; text-decoration:none;}
   button{font-family:inherit; letter-spacing:inherit;}
   img{max-width:100%; display:block;}
 
-  .wrap{
-    max-width:480px;
-    margin:0 auto;
-    background:#fff;
-    min-height:100vh;
-    box-shadow:0 0 80px rgba(17,24,39,.14);
-    position:relative;
-    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 12px);
-    overflow-x:clip; /* sticky 상단바가 동작하도록 hidden 대신 clip 사용 */
-  }
-  @media (max-width:520px){
-    body{background:#fff;}
-    .wrap{box-shadow:none; width:100%;}
-  }
+  .container{width:100%; max-width:1200px; margin:0 auto; padding:0 20px;}
+  @media (min-width:768px){ .container{padding:0 32px;} }
 
-  /* ---------- 상단바 ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:60;
-    display:flex; align-items:center; justify-content:space-between;
-    height:58px; padding:0 20px;
-    background:rgba(255,255,255,.86);
-    backdrop-filter:blur(16px) saturate(160%);
-    -webkit-backdrop-filter:blur(16px) saturate(160%);
-    border-bottom:1px solid rgba(17,24,39,.06);
+  /* ---------- 스크롤 리빌 모션 ---------- */
+  .js [data-reveal]{
+    opacity:0; transform:translateY(28px);
+    transition:opacity .75s cubic-bezier(.16,.84,.28,1), transform .75s cubic-bezier(.16,.84,.28,1);
+    transition-delay:var(--d, 0s);
   }
-  .brand{display:flex; align-items:center; gap:9px; color:var(--ink); font-weight:800; font-size:17px; letter-spacing:-.03em;}
+  .js [data-reveal].in{opacity:1; transform:none;}
+
+  /* ---------- 상단 고정 헤더 ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid rgba(11,18,32,.07);
+    transition:box-shadow .25s ease, background .25s ease;
+  }
+  .site-header.scrolled{box-shadow:0 10px 30px rgba(11,18,32,.07); background:rgba(255,255,255,.94);}
+  .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; height:62px;}
+  .brand{display:flex; align-items:center; gap:9px; color:var(--ink); font-weight:800; font-size:18px; letter-spacing:-.04em; flex:0 0 auto;}
   .brand .mark{
-    width:26px; height:26px; border-radius:9px;
+    width:30px; height:30px; border-radius:10px;
     background:linear-gradient(135deg,var(--blue-2) 0%, var(--blue-deep) 100%);
-    display:grid; place-items:center; color:#fff; font-size:13px; font-weight:800;
-    box-shadow:0 4px 10px rgba(37,99,235,.28);
+    display:grid; place-items:center; color:#fff; font-size:15px; font-weight:800;
+    box-shadow:0 6px 14px rgba(37,99,235,.30);
   }
-  .topbar .pill{
-    display:inline-flex; align-items:center; gap:5px;
-    font-size:11.5px; font-weight:700; color:var(--blue);
-    background:var(--blue-soft); border-radius:999px;
-    padding:5px 10px; letter-spacing:-.01em;
+  .main-nav{display:none;}
+  .header-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    height:40px; padding:0 15px; border-radius:12px;
+    background:linear-gradient(135deg,var(--blue-2) 0%, var(--blue) 55%, var(--blue-deep) 100%);
+    color:#fff; font-size:13.5px; font-weight:800; letter-spacing:-.02em;
+    box-shadow:0 8px 18px rgba(37,99,235,.24), inset 0 1px 0 rgba(255,255,255,.2);
+    white-space:nowrap; flex:0 0 auto;
   }
-  .topbar .pill::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--blue-2);}
+  .header-cta .arrow{font-size:14px; line-height:1;}
+  @media (min-width:1000px){
+    .header-inner{height:74px;}
+    .main-nav{display:flex; align-items:center; gap:4px;}
+    .main-nav a{
+      padding:9px 15px; border-radius:10px; font-size:14.5px; font-weight:600; color:#475569;
+      transition:color .15s ease, background .15s ease;
+    }
+    .main-nav a:hover{color:var(--blue); background:var(--blue-soft);}
+    .header-cta{height:44px; padding:0 22px; font-size:14.5px; border-radius:13px;}
+    .header-cta .arrow{display:none;}
+  }
 
-  /* ---------- 히어로 ---------- */
-  .hero{
-    position:relative;
-    color:var(--ink);
-    padding:30px 20px 34px;
-    background:
-      radial-gradient(420px 280px at 100% -4%, rgba(49,130,246,.16), transparent 70%),
-      radial-gradient(340px 240px at -10% 34%, rgba(37,99,235,.07), transparent 70%),
-      #FFFFFF;
-    overflow:hidden;
-  }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:6px;
-    font-size:12px; font-weight:700; letter-spacing:-.01em;
-    color:var(--blue); background:var(--blue-soft);
-    border-radius:999px; padding:6px 12px; margin-bottom:16px;
-  }
-  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--blue-2); box-shadow:0 0 0 3px rgba(49,130,246,.16);}
-  .hero h1{
-    font-size:34px; line-height:1.22; margin:0 0 14px;
-    letter-spacing:-.045em; font-weight:800; color:var(--ink);
-  }
-  .hero h1 .hl{color:var(--blue-2);}
-  .price-row{display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap; margin:16px 0 4px;}
-  .price{
-    font-size:40px; font-weight:800; letter-spacing:-.045em; line-height:1;
-    color:var(--ink); display:flex; align-items:baseline; gap:5px;
-  }
-  .price small{font-size:15px; font-weight:700; letter-spacing:0; color:var(--muted);}
-  .price-tag{
-    display:inline-block; margin-bottom:3px;
-    font-size:11.5px; font-weight:800; color:var(--blue);
-    background:var(--blue-soft); border-radius:8px; padding:4px 9px;
-  }
-  .price-note{font-size:12px; color:var(--muted); padding-bottom:3px; line-height:1.45;}
-  .hero .lead{
-    font-size:15px; color:#4B5563; margin:12px 0 22px; line-height:1.68;
-  }
-  .hero .lead b{color:var(--ink); font-weight:700;}
-
+  /* ---------- 공통 버튼 ---------- */
   .btn{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    width:100%; min-height:56px; border-radius:16px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:56px; border-radius:16px;
     font-size:16px; font-weight:700; border:0; cursor:pointer;
-    letter-spacing:-.02em; transition:transform .1s ease, box-shadow .18s ease, opacity .15s;
-    text-align:center; padding:0 18px;
+    letter-spacing:-.02em; transition:transform .12s ease, box-shadow .2s ease, opacity .15s, background .2s;
+    text-align:center; padding:0 24px;
   }
   .btn:active{transform:scale(.985);}
   .btn-primary{
     color:#fff;
     background:linear-gradient(135deg, var(--blue-2) 0%, var(--blue) 55%, var(--blue-deep) 100%);
-    box-shadow:0 10px 22px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    box-shadow:0 12px 26px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.22);
   }
+  .btn-primary:hover{box-shadow:0 16px 34px rgba(37,99,235,.34); transform:translateY(-1px);}
   .btn-soft{
     color:var(--ink); background:#fff;
     border:1.5px solid var(--line); box-shadow:var(--shadow);
   }
-  .btn-ghost{
-    color:var(--ink); background:#F3F5F9; border:1px solid var(--line);
-  }
-  .hero-cta{display:grid; gap:10px; margin-bottom:20px;}
+  .btn-soft:hover{border-color:#CBD5E1; transform:translateY(-1px);}
+  .btn-ghost{color:var(--ink); background:#F3F5F9; border:1px solid var(--line);}
+  .btn-white{color:var(--blue-deep); background:#fff; box-shadow:0 12px 26px rgba(0,0,0,.18);}
+  .btn-outline-light{color:#fff; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.28);}
+  .btn-outline-light:hover{background:rgba(255,255,255,.12); transform:translateY(-1px);}
 
-  .trust{display:grid; grid-template-columns:repeat(4,1fr); gap:7px;}
+  /* ---------- 히어로 ---------- */
+  .hero{
+    position:relative; overflow:hidden; background:#fff;
+    padding:36px 0 56px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(720px 520px at 88% -6%, rgba(49,130,246,.18), transparent 68%),
+      radial-gradient(560px 420px at -6% 38%, rgba(37,99,235,.08), transparent 70%),
+      radial-gradient(420px 320px at 60% 110%, rgba(96,165,250,.10), transparent 70%);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(11,18,32,.10) 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.55) 0%, transparent 62%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.55) 0%, transparent 62%);
+  }
+  .hero-grid{position:relative; z-index:1; display:grid; gap:40px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+    color:var(--blue); background:var(--blue-soft);
+    border:1px solid #DBE7FF;
+    border-radius:999px; padding:7px 14px; margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--blue-2); box-shadow:0 0 0 3px rgba(49,130,246,.16);}
+  .hero h1{
+    font-size:38px; line-height:1.16; margin:0 0 16px;
+    letter-spacing:-.055em; font-weight:800; color:var(--ink);
+  }
+  .hero h1 .hl{
+    background:linear-gradient(120deg, var(--blue-2) 0%, var(--blue) 55%, #4F46E5 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .price-row{display:flex; align-items:baseline; gap:10px 12px; flex-wrap:wrap; margin:6px 0 2px;}
+  .price-main{
+    font-size:46px; font-weight:800; letter-spacing:-.055em; line-height:1.05;
+    color:var(--ink); display:flex; align-items:baseline; gap:4px;
+  }
+  .price-main small{font-size:16px; font-weight:700; letter-spacing:-.02em; color:var(--muted);}
+  .price-badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12.5px; font-weight:800; color:var(--blue);
+    background:var(--blue-soft); border:1px solid #D6E4FF; border-radius:999px; padding:5px 11px;
+    white-space:nowrap; transform:translateY(-4px);
+  }
+  .price-note{font-size:12.5px; color:var(--muted); line-height:1.5;}
+  .hero .lead{font-size:15.5px; color:#475569; margin:14px 0 24px; line-height:1.72;}
+  .hero .lead b{color:var(--ink); font-weight:700;}
+  .hero-cta{display:grid; gap:10px; margin-bottom:22px;}
+  @media (min-width:560px){ .hero-cta{grid-template-columns:auto auto; justify-content:start;} .hero-cta .btn{padding:0 28px;} }
+
+  .trust{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-width:560px;}
   .trust span{
-    display:flex; align-items:center; justify-content:center; gap:3px;
-    font-size:11px; font-weight:700; color:var(--ink-2);
-    background:var(--bg-soft); border:1px solid #EDF0F5;
-    border-radius:12px; padding:10px 2px; white-space:nowrap; letter-spacing:-.03em;
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    font-size:12px; font-weight:700; color:var(--ink-2);
+    background:rgba(255,255,255,.8); border:1px solid #E6EBF3;
+    border-radius:12px; padding:11px 6px; white-space:nowrap; letter-spacing:-.03em;
   }
-  .trust span i{font-style:normal; color:var(--blue-2); font-size:11px; font-weight:800;}
+  .trust span i{font-style:normal; color:var(--blue-2); font-size:12px; font-weight:800;}
+  @media (min-width:560px){ .trust{grid-template-columns:repeat(4,1fr);} }
+  @media (min-width:560px) and (max-width:999px){ .trust span{font-size:11px;} }
 
-  /* 히어로 비주얼 */
   .hero-visual{
-    margin:20px 0 0; position:relative;
-    border-radius:24px; overflow:hidden;
-    background:linear-gradient(180deg,#F2F6FC 0%, #E9EFF8 100%);
-    border:1px solid #E5EAF2;
-    box-shadow:0 20px 44px rgba(17,24,39,.12);
+    position:relative; width:100%; max-width:430px; margin:8px auto 0; padding:8px;
   }
-  .hero-visual img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center 50%;}
-  .hero-visual-chip{
-    position:absolute; left:14px; bottom:14px;
-    display:inline-flex; align-items:center; gap:6px;
-    background:rgba(255,255,255,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(17,24,39,.06); border-radius:999px;
-    padding:7px 12px; font-size:11.5px; font-weight:700; color:var(--ink);
-    box-shadow:0 4px 14px rgba(17,24,39,.08);
+  .hero-frame{
+    border-radius:30px; overflow:hidden; position:relative;
+    background:linear-gradient(180deg,#F2F6FC 0%, #E7EEF9 100%);
+    border:1px solid #E3EAF4;
+    box-shadow:0 36px 80px rgba(11,18,32,.16);
   }
-  .hero-visual-chip::before{content:""; width:6px; height:6px; border-radius:50%; background:#22C55E;}
+  .hero-frame img{width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; object-position:center 50%;}
+  .hero-frame::after{
+    content:""; position:absolute; inset:0; border-radius:30px; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+  }
+  .float-card{
+    position:absolute; z-index:2;
+    display:flex; align-items:center; gap:9px;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(11,18,32,.07); border-radius:16px;
+    padding:10px 14px 10px 10px;
+    box-shadow:0 16px 34px rgba(11,18,32,.14);
+    animation:bob 4.6s ease-in-out infinite;
+  }
+  .float-card .fc-ico{
+    width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:16px;
+    background:var(--blue-soft); flex:0 0 34px;
+  }
+  .float-card b{display:block; font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.3;}
+  .float-card span{display:block; font-size:10.5px; font-weight:600; color:var(--muted); line-height:1.3;}
+  .float-card.fc-1{top:26px; left:-6px; animation-delay:-.6s;}
+  .float-card.fc-2{bottom:58px; right:-6px; animation-delay:-2.2s;}
+  .float-card.fc-3{bottom:-14px; left:28px; animation-delay:-3.4s;}
+  .float-card.fc-3 .fc-ico{background:#FFF4D9;}
+  @keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);}}
 
-  .hero-thumbs{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:12px;}
-  .thumb{
-    display:block; border-radius:16px; padding:8px 8px 10px;
-    background:#fff; border:1px solid var(--line);
-    box-shadow:var(--shadow);
-    transition:transform .14s ease, box-shadow .18s ease;
+  @media (min-width:1000px){
+    .hero{padding:74px 0 92px;}
+    .hero-grid{grid-template-columns:1.04fr .96fr; align-items:center; gap:56px;}
+    .hero h1{font-size:58px; line-height:1.14;}
+    .price-main{font-size:60px;}
+    .price-main small{font-size:18px;}
+    .hero .lead{font-size:18px; max-width:520px; margin:16px 0 30px;}
+    .hero-cta{margin-bottom:30px;}
+    .hero-visual{max-width:470px; margin:0 0 0 auto; padding:10px;}
+    .float-card.fc-1{left:-40px;}
+    .float-card.fc-2{right:-30px;}
+    .float-card.fc-3{left:12px; bottom:-20px;}
+    .float-card{padding:12px 18px 12px 12px;}
+    .float-card b{font-size:14px;}
+    .float-card span{font-size:11.5px;}
+    .float-card .fc-ico{width:40px; height:40px; flex:0 0 40px; font-size:18px;}
   }
-  .thumb:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(17,24,39,.10);}
-  .thumb img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:11px; margin-bottom:8px;}
-  .thumb .t-tag{font-size:10px; font-weight:800; letter-spacing:.1em; display:inline-block; padding:2px 6px; border-radius:6px; margin-bottom:4px;}
-  .t-ins .t-tag{background:#E8F1FF; color:#1D4ED8;}
-  .t-beauty .t-tag{background:#FAEDE8; color:#A85F4D;}
-  .t-local .t-tag{background:#E4F5EE; color:#047857;}
-  .thumb b{display:block; font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em;}
-  .thumb .t-go{display:block; font-size:10.5px; font-weight:600; color:var(--muted); margin-top:1px;}
-
-  .hero-note{
-    margin:16px 0 0; text-align:center; font-size:12px; color:var(--muted);
-  }
-  .hero-note b{color:var(--blue); font-weight:700;}
 
   /* ---------- 공통 섹션 ---------- */
-  section{padding:52px 20px 24px;}
-  .sec-head{margin-bottom:22px;}
-  .kicker{
-    display:inline-block; font-size:12px; font-weight:700; letter-spacing:-.01em;
-    color:var(--blue); background:var(--blue-soft);
-    padding:5px 11px; border-radius:999px; margin-bottom:12px;
+  .section{padding:64px 0; position:relative;}
+  .section.soft{background:var(--bg-soft);}
+  .section.dark{background:var(--dark); color:#fff; overflow:hidden;}
+  .section.dark::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 92% 0%, rgba(49,130,246,.24), transparent 68%),
+      radial-gradient(520px 360px at 0% 100%, rgba(79,70,229,.18), transparent 70%);
   }
-  .kicker.dark{color:#fff; background:var(--ink);}
-  h2{font-size:26px; line-height:1.3; letter-spacing:-.045em; margin:0 0 10px; font-weight:800; color:var(--ink);}
-  .sec-desc{font-size:14.5px; color:var(--muted); margin:0; line-height:1.68;}
-  .sec-desc b{color:var(--ink); font-weight:700;}
+  .section.dark .container{position:relative; z-index:1;}
+  @media (min-width:1000px){ .section{padding:108px 0;} }
 
-  /* ---------- 추천 대상 ---------- */
-  .who-grid{display:grid; gap:10px;}
-  .who{
-    display:flex; gap:14px; align-items:flex-start;
-    background:#fff; border:1px solid var(--line); border-radius:20px;
-    padding:16px 16px; box-shadow:var(--shadow);
+  .sec-head{margin-bottom:28px;}
+  @media (min-width:1000px){ .sec-head{margin-bottom:44px;} }
+  .kicker{
+    display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+    color:var(--blue); background:var(--blue-soft);
+    padding:6px 13px; border-radius:999px; margin-bottom:14px;
   }
+  .kicker.dark{color:#DBEAFE; background:rgba(59,130,246,.16); border:1px solid rgba(96,165,250,.25);}
+  h2{font-size:29px; line-height:1.26; letter-spacing:-.05em; margin:0 0 12px; font-weight:800; color:var(--ink);}
+  .section.dark h2{color:#fff;}
+  .sec-desc{font-size:15px; color:var(--muted); margin:0; line-height:1.7; max-width:640px;}
+  .sec-desc b{color:var(--ink); font-weight:700;}
+  .section.dark .sec-desc{color:#94A3B8;}
+  .section.dark .sec-desc b{color:#fff;}
+  @media (min-width:1000px){
+    h2{font-size:42px;}
+    .sec-desc{font-size:17px;}
+    .sec-head.center{text-align:center; margin-left:auto; margin-right:auto;}
+    .sec-head.center .sec-desc{margin-left:auto; margin-right:auto;}
+  }
+
+  /* ---------- 이런 분께 추천 ---------- */
+  .who-grid{display:grid; gap:14px;}
+  @media (min-width:640px){ .who-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (min-width:1000px){ .who-grid{grid-template-columns:repeat(4,1fr); gap:18px;} }
+  .who{
+    display:flex; gap:16px; align-items:flex-start;
+    background:#fff; border:1px solid var(--line); border-radius:22px;
+    padding:22px 20px; box-shadow:var(--shadow);
+    transition:transform .2s ease, box-shadow .25s ease, border-color .2s ease;
+  }
+  .who:hover{transform:translateY(-4px); box-shadow:0 22px 46px rgba(11,18,32,.10); border-color:#D7E3FA;}
   .who .ico{
-    flex:0 0 46px; width:46px; height:46px; border-radius:14px;
-    display:grid; place-items:center; font-size:21px;
+    flex:0 0 48px; width:48px; height:48px; border-radius:14px;
+    display:grid; place-items:center; font-size:22px;
     background:var(--blue-soft);
   }
   .who:nth-child(1) .ico{background:var(--blue-soft);}
   .who:nth-child(2) .ico{background:#FDF1F2;}
   .who:nth-child(3) .ico{background:#FFF6E5;}
   .who:nth-child(4) .ico{background:#ECFDF5;}
-  .who h3{font-size:15.5px; margin:1px 0 3px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
-  .who p{font-size:13px; color:var(--muted); margin:0; line-height:1.58;}
-
-  /* ---------- 샘플 ---------- */
-  #samples{background:var(--bg-soft); margin-top:10px; padding-top:52px; padding-bottom:30px;}
-  .sample-card{
-    display:block; background:#fff; border-radius:24px; overflow:hidden;
-    border:1px solid #E9ECF2; box-shadow:var(--shadow);
-    margin-bottom:16px; transition:transform .16s ease, box-shadow .2s ease;
+  .who h3{font-size:17px; margin:2px 0 5px; font-weight:800; letter-spacing:-.03em; color:var(--ink);}
+  .who p{font-size:14px; color:var(--muted); margin:0; line-height:1.62;}
+  @media (min-width:1000px){
+    .who{flex-direction:column; padding:28px 24px 30px; min-height:210px;}
+    .who .ico{width:54px; height:54px; flex:0 0 54px; border-radius:16px; font-size:25px; margin-bottom:4px;}
+    .who h3{font-size:18px; margin-top:6px;}
+    .who p{font-size:14.5px;}
   }
-  .sample-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg);}
+
+  /* ---------- 샘플 쇼케이스 ---------- */
+  .sample-grid{display:grid; gap:18px;}
+  @media (min-width:900px){ .sample-grid{grid-template-columns:repeat(3,1fr); gap:22px;} }
+  .sample-card{
+    display:flex; flex-direction:column; background:#fff; border-radius:26px; overflow:hidden;
+    border:1px solid #E9ECF2; box-shadow:var(--shadow);
+    transition:transform .22s ease, box-shadow .25s ease;
+  }
+  .sample-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg);}
   .sample-thumb{position:relative; aspect-ratio:16/10; overflow:hidden; background:#EDF1F7;}
-  .sample-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
-  .sample-card:hover .sample-thumb img{transform:scale(1.035);}
+  .sample-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s cubic-bezier(.16,.84,.28,1);}
+  .sample-card:hover .sample-thumb img{transform:scale(1.05);}
   .sample-thumb::after{
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(180deg, rgba(17,24,39,0) 34%, rgba(17,24,39,.74) 100%);
+    background:linear-gradient(180deg, rgba(11,18,32,0) 30%, rgba(11,18,32,.78) 100%);
   }
   .prev-tag{
-    position:absolute; top:12px; left:12px; z-index:1;
-    font-size:11px; font-weight:800; letter-spacing:-.01em;
-    background:rgba(255,255,255,.92); color:var(--ink);
-    border-radius:999px; padding:5px 10px;
-    box-shadow:0 2px 10px rgba(17,24,39,.08);
+    position:absolute; top:14px; left:14px; z-index:1;
+    font-size:11.5px; font-weight:800; letter-spacing:-.01em;
+    background:rgba(255,255,255,.94); color:var(--ink);
+    border-radius:999px; padding:6px 11px;
+    box-shadow:0 2px 10px rgba(11,18,32,.10);
   }
   .prev-title{
-    position:absolute; left:16px; right:16px; bottom:14px; z-index:1;
-    color:#fff; font-size:20px; font-weight:800; line-height:1.3; letter-spacing:-.03em;
-    text-shadow:0 2px 14px rgba(0,0,0,.28);
+    position:absolute; left:18px; right:18px; bottom:16px; z-index:1;
+    color:#fff; font-size:21px; font-weight:800; line-height:1.3; letter-spacing:-.035em;
+    text-shadow:0 2px 14px rgba(0,0,0,.30);
   }
-  .sample-info{padding:16px 18px 18px;}
-  .sample-info h3{font-size:17.5px; margin:0 0 4px; font-weight:800; letter-spacing:-.03em; color:var(--ink);}
-  .sample-info p{font-size:13.5px; color:var(--muted); margin:0 0 12px; line-height:1.58;}
+  .sample-info{padding:20px 20px 22px; display:flex; flex-direction:column; flex:1;}
+  .sample-info h3{font-size:19px; margin:0 0 6px; font-weight:800; letter-spacing:-.035em; color:var(--ink);}
+  .sample-info p{font-size:14px; color:var(--muted); margin:0 0 16px; line-height:1.62; flex:1;}
   .sample-foot{display:flex; align-items:center; justify-content:space-between; gap:10px;}
   .sample-link{
     display:inline-flex; align-items:center; gap:5px;
-    font-size:13.5px; font-weight:800; color:var(--blue);
+    font-size:14.5px; font-weight:800; color:var(--blue);
   }
-  .sample-meta{font-size:11.5px; color:#9AA3AF; font-weight:600;}
-  .sample-note{font-size:11.5px; color:#9AA3AF; text-align:center; margin:4px 0 0; line-height:1.6;}
+  .sample-card:hover .sample-link .arr{transform:translateX(3px);}
+  .sample-link .arr{display:inline-block; transition:transform .2s ease;}
+  .sample-meta{font-size:11.5px; color:#94A3B8; font-weight:600;}
+  .sample-note{font-size:12px; color:#94A3B8; text-align:center; margin:22px 0 0; line-height:1.6;}
 
-  /* ---------- 포함 내역 ---------- */
-  .price-card{
-    background:
-      radial-gradient(280px 190px at 100% 0%, rgba(49,130,246,.50), transparent 70%),
-      linear-gradient(160deg,#111827 0%, #1B2536 100%);
-    color:#fff; border-radius:24px; padding:24px 22px; margin-bottom:14px;
-    position:relative; overflow:hidden;
-    box-shadow:0 18px 40px rgba(17,24,39,.22);
+  /* ---------- 요금제 (다크) ---------- */
+  .pricing-common{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 34px;
   }
-  .price-card .pc-label{font-size:12px; color:#9CA3AF; font-weight:700; margin-bottom:6px;}
-  .price-card .pc-amount{font-size:38px; font-weight:800; letter-spacing:-.045em; line-height:1.1; color:#fff;}
-  .price-card .pc-amount small{font-size:15px; color:#9CA3AF; font-weight:600; letter-spacing:0;}
-  .price-card .pc-sub{font-size:13.5px; color:#CBD5E1; margin:8px 0 16px; font-weight:600;}
-  .price-card ul{margin:0; padding:0; list-style:none; display:grid; gap:8px; position:relative; z-index:1;}
-  .price-card li{font-size:13px; color:#D1D5DB; display:flex; gap:8px; line-height:1.55;}
-  .price-card li::before{content:"✓"; color:#60A5FA; font-weight:800;}
-  .price-card .pc-orn{font-size:11.5px; color:#9CA3AF; margin-top:14px; line-height:1.6;}
-
-  .inc-list{display:grid; gap:8px;}
-  .inc{
-    display:flex; gap:12px; align-items:flex-start;
-    padding:15px 16px; background:#fff; border:1px solid var(--line); border-radius:16px;
-    box-shadow:0 2px 10px rgba(17,24,39,.03);
+  .pricing-common span{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:700; color:#CBD5E1;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    border-radius:999px; padding:7px 14px;
   }
-  .inc .chk{
-    flex:0 0 24px; width:24px; height:24px; border-radius:8px; margin-top:1px;
-    background:var(--blue-soft); color:var(--blue);
-    display:grid; place-items:center; font-size:13px; font-weight:800;
+  .pricing-common span i{font-style:normal; color:#60A5FA; font-weight:800;}
+  .plan-grid{display:grid; gap:20px; align-items:stretch;}
+  @media (min-width:900px){ .plan-grid{grid-template-columns:1fr 1.14fr; gap:26px;} }
+  .plan{
+    position:relative; border-radius:28px; padding:30px 24px 28px; display:flex; flex-direction:column;
   }
-  .inc h3{font-size:14.5px; margin:0 0 2px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
-  .inc p{font-size:12.5px; color:var(--muted); margin:0; line-height:1.55;}
-  .inc .free{font-size:10.5px; font-weight:800; color:var(--blue); background:var(--blue-soft); border-radius:6px; padding:1px 6px; margin-left:5px; vertical-align:2px;}
+  .plan-light{
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.14);
+    color:#fff; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .plan-pro{
+    background:#fff; color:var(--ink);
+    box-shadow:0 34px 80px rgba(0,0,0,.42);
+    border:2px solid var(--blue-2);
+  }
+  .plan-pro::before{
+    content:""; position:absolute; inset:0; border-radius:26px; pointer-events:none;
+    background:radial-gradient(360px 220px at 100% 0%, rgba(49,130,246,.12), transparent 70%);
+  }
+  .plan-pro > *{position:relative; z-index:1;}
+  .plan .plan-label{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .plan-light .plan-label{color:#93C5FD;}
+  .plan-pro .plan-label{color:var(--blue);}
+  .plan .plan-label .pill{
+    font-size:10.5px; font-weight:800; letter-spacing:-.01em;
+    background:var(--blue-2); color:#fff; border-radius:999px; padding:3px 9px;
+  }
+  .plan .plan-name{font-size:19px; font-weight:800; letter-spacing:-.03em; margin:0 0 10px;}
+  .plan .plan-price{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-bottom:6px;}
+  .plan .plan-price strong{font-size:46px; font-weight:800; letter-spacing:-.055em; line-height:1;}
+  .plan .plan-price small{font-size:14px; font-weight:600; letter-spacing:0;}
+  .plan-light .plan-price small{color:#94A3B8;}
+  .plan-pro .plan-price small{color:var(--muted);}
+  .plan .plan-sub{font-size:14px; line-height:1.6; margin:0 0 20px;}
+  .plan-light .plan-sub{color:#CBD5E1;}
+  .plan-pro .plan-sub{color:var(--muted);}
+  .plan .plan-list{list-style:none; margin:0 0 24px; padding:0; display:grid; gap:10px; flex:1;}
+  .plan .plan-list li{display:flex; gap:10px; font-size:14.5px; line-height:1.55;}
+  .plan-light .plan-list li{color:#E2E8F0;}
+  .plan-pro .plan-list li{color:#334155;}
+  .plan .plan-list li::before{
+    content:"✓"; flex:0 0 22px; width:22px; height:22px; border-radius:8px;
+    display:grid; place-items:center; font-size:12px; font-weight:800; margin-top:1px;
+  }
+  .plan-light .plan-list li::before{background:rgba(96,165,250,.18); color:#93C5FD;}
+  .plan-pro .plan-list li::before{background:var(--blue-soft); color:var(--blue);}
+  .plan .plan-foot{font-size:12px; line-height:1.6; margin:14px 0 0;}
+  .plan-light .plan-foot{color:#94A3B8;}
+  .plan-pro .plan-foot{color:var(--muted);}
+  .plan .btn{width:100%;}
+  .plan-pro .badge-best{
+    position:absolute; top:-15px; right:24px; z-index:2;
+    background:linear-gradient(135deg,#3182F6,#1D4ED8); color:#fff;
+    font-size:12px; font-weight:800; letter-spacing:.02em;
+    padding:7px 14px; border-radius:999px;
+    box-shadow:0 10px 22px rgba(37,99,235,.40);
+  }
+  .pricing-note{
+    text-align:center; font-size:12.5px; color:#94A3B8; margin:26px auto 0; line-height:1.7; max-width:760px;
+  }
+  @media (min-width:900px){
+    .plan{padding:38px 34px 34px;}
+    .plan .plan-price strong{font-size:56px;}
+    .plan .plan-name{font-size:22px;}
+  }
 
   /* ---------- 진행 절차 ---------- */
-  .steps{position:relative; margin-top:6px;}
+  .steps{position:relative; margin-top:8px;}
   .steps::before{
-    content:""; position:absolute; left:17px; top:14px; bottom:20px; width:2px;
-    background:linear-gradient(180deg, var(--blue-2) 0%, #BFDBFE 100%); opacity:.5;
+    content:""; position:absolute; left:19px; top:16px; bottom:22px; width:2px;
+    background:linear-gradient(180deg, var(--blue-2) 0%, #BFDBFE 100%); opacity:.55;
   }
-  .step{position:relative; display:flex; gap:14px; padding-bottom:18px;}
+  .step{position:relative; display:flex; gap:16px; padding-bottom:26px;}
   .step:last-child{padding-bottom:0;}
   .step .num{
-    flex:0 0 36px; width:36px; height:36px; border-radius:50%;
+    flex:0 0 40px; width:40px; height:40px; border-radius:50%;
     display:grid; place-items:center; z-index:1;
-    font-size:12.5px; font-weight:800; color:var(--blue);
+    font-size:13px; font-weight:800; color:var(--blue);
     background:#fff; border:2px solid var(--blue-2);
   }
-  .step:last-child .num{background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 6px 14px rgba(37,99,235,.28);}
-  .step .s-body{padding-top:2px;}
-  .step h3{font-size:15.5px; margin:0 0 2px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
-  .step p{font-size:13px; color:var(--muted); margin:0; line-height:1.58;}
+  .step:last-child .num{background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 8px 18px rgba(37,99,235,.30);}
+  .step .s-body{padding-top:4px;}
+  .step h3{font-size:16.5px; margin:0 0 4px; font-weight:800; letter-spacing:-.03em; color:var(--ink);}
+  .step p{font-size:14px; color:var(--muted); margin:0; line-height:1.62;}
   .step .when{
     display:inline-block; font-size:10.5px; font-weight:700; color:var(--blue);
     background:var(--blue-soft); border-radius:6px; padding:2px 7px; margin-left:6px; vertical-align:2px;
   }
   .flow-strip{
-    display:flex; align-items:center; justify-content:space-between; gap:4px;
-    margin-top:20px; background:var(--ink); color:#fff; border-radius:18px; padding:16px 12px;
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    margin-top:34px; background:var(--dark); color:#fff; border-radius:20px; padding:20px 16px;
+    box-shadow:0 22px 50px rgba(11,18,32,.18);
   }
-  .flow-strip span{font-size:12.5px; font-weight:700; text-align:center; flex:1; line-height:1.4;}
-  .flow-strip span em{display:block; font-style:normal; font-size:10px; color:#60A5FA; font-weight:600; margin-top:3px;}
-  .flow-strip i{font-style:normal; color:#60A5FA; font-size:13px;}
+  .flow-strip span{font-size:13.5px; font-weight:700; text-align:center; flex:1; line-height:1.4;}
+  .flow-strip span em{display:block; font-style:normal; font-size:10.5px; color:#60A5FA; font-weight:600; margin-top:4px;}
+  .flow-strip i{font-style:normal; color:#60A5FA; font-size:15px;}
+  @media (min-width:1000px){
+    .steps{display:grid; grid-template-columns:repeat(5,1fr); gap:20px;}
+    .steps::before{left:22px; right:22px; top:21px; bottom:auto; width:auto; height:2px;
+      background:linear-gradient(90deg, var(--blue-2) 0%, #BFDBFE 100%);}
+    .step{display:block; padding-bottom:0;}
+    .step .num{width:44px; height:44px; font-size:14px; margin-bottom:18px;}
+    .step .s-body{padding-top:0;}
+    .step h3{font-size:18px; margin-bottom:6px;}
+    .step p{font-size:14.5px;}
+    .flow-strip{padding:26px 36px; margin-top:52px;}
+    .flow-strip span{font-size:16px;}
+    .flow-strip span em{font-size:12px;}
+    .flow-strip i{font-size:18px;}
+  }
 
   /* ---------- FAQ ---------- */
+  .faq-layout{display:block;}
   details{
-    background:#fff; border:1px solid var(--line); border-radius:16px;
-    margin-bottom:9px; overflow:hidden;
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    margin-bottom:10px; overflow:hidden; transition:box-shadow .2s ease, border-color .2s ease;
   }
+  details[open]{border-color:#D3E0F8; box-shadow:0 12px 30px rgba(11,18,32,.06);}
   summary{
-    list-style:none; cursor:pointer; padding:16px 44px 16px 18px;
-    font-size:14.5px; font-weight:700; letter-spacing:-.02em; position:relative; color:var(--ink);
+    list-style:none; cursor:pointer; padding:18px 46px 18px 20px;
+    font-size:15.5px; font-weight:700; letter-spacing:-.025em; position:relative; color:var(--ink);
   }
   summary::-webkit-details-marker{display:none;}
   summary::after{
-    content:"+"; position:absolute; right:16px; top:50%; transform:translateY(-50%);
-    color:var(--blue-2); font-weight:800; font-size:19px; line-height:1;
+    content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%);
+    color:var(--blue-2); font-weight:800; font-size:20px; line-height:1;
   }
   details[open] summary::after{content:"−";}
-  details .ans{padding:0 18px 16px; font-size:13.5px; color:var(--muted); line-height:1.68;}
+  details .ans{padding:0 20px 20px; font-size:14.5px; color:var(--muted); line-height:1.72;}
+  @media (min-width:1000px){
+    .faq-layout{display:grid; grid-template-columns:360px 1fr; gap:64px; align-items:start;}
+    .faq-layout .sec-head{position:sticky; top:104px; margin-bottom:0;}
+    summary{font-size:16.5px; padding:20px 52px 20px 24px;}
+    details .ans{font-size:15px; padding:0 24px 22px;}
+  }
 
   /* ---------- 신청 폼 ---------- */
-  #contact{background:var(--bg-soft); margin-top:10px; padding-top:52px; padding-bottom:34px;}
-  .form-card{
-    background:#fff; border:1px solid var(--line); border-radius:24px; padding:20px 18px;
-    box-shadow:var(--shadow);
+  #contact .contact-grid{display:grid; gap:34px;}
+  @media (min-width:1000px){
+    #contact .contact-grid{grid-template-columns:1fr 1.06fr; gap:64px; align-items:start;}
+    #contact .sec-head{margin-bottom:24px;}
   }
-  .field{margin-bottom:14px;}
+  .contact-perks{list-style:none; padding:0; margin:0 0 24px; display:grid; gap:10px;}
+  .contact-perks li{display:flex; gap:10px; align-items:flex-start; font-size:15px; color:var(--ink-2); font-weight:600;}
+  .contact-perks li i{
+    font-style:normal; flex:0 0 22px; width:22px; height:22px; border-radius:8px;
+    background:var(--blue-soft); color:var(--blue); display:grid; place-items:center; font-size:12px; font-weight:800; margin-top:1px;
+  }
+  .contact-direct-box{
+    display:flex; align-items:center; gap:14px;
+    background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow);
+    max-width:420px;
+  }
+  .contact-direct-box .cd-ico{
+    width:44px; height:44px; border-radius:14px; background:var(--blue-soft); display:grid; place-items:center; font-size:20px; flex:0 0 44px;
+  }
+  .contact-direct-box small{display:block; font-size:11.5px; color:var(--muted); font-weight:600;}
+  .contact-direct-box b{display:block; font-size:18px; font-weight:800; color:var(--ink); letter-spacing:-.01em;}
+  .form-card{
+    background:#fff; border:1px solid var(--line); border-radius:26px; padding:24px 20px;
+    box-shadow:0 24px 60px rgba(11,18,32,.08);
+  }
+  .field{margin-bottom:15px;}
   .field label{display:block; font-size:13px; font-weight:700; margin-bottom:6px; color:var(--ink-2);}
   .field label .req{color:#EF4444;}
   .field input[type=text], .field input[type=tel], .field select, .field textarea{
@@ -370,61 +541,67 @@
     outline:none; transition:border-color .15s, box-shadow .15s; appearance:none; -webkit-appearance:none;
   }
   .field select{
-    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
   }
   .field textarea{min-height:88px; resize:vertical; line-height:1.58;}
   .field input:focus, .field select:focus, .field textarea:focus{
     border-color:var(--blue-2); box-shadow:0 0 0 4px rgba(49,130,246,.13);
   }
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (max-width:480px){ .field-row{grid-template-columns:1fr;} }
   .agree{
     display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:var(--ink-2); line-height:1.55; margin:4px 0 15px;
   }
   .agree input{width:18px; height:18px; margin:2px 0 0; accent-color:var(--blue); flex:0 0 18px;}
   .agree b{font-weight:700; color:var(--ink);}
-  .agree .sub{display:block; font-size:11px; color:#9AA3AF; margin-top:2px; line-height:1.55;}
+  .agree .sub{display:block; font-size:11px; color:#94A3B8; margin-top:2px; line-height:1.55;}
   .form-err{font-size:12.5px; color:#EF4444; font-weight:700; margin:0 0 10px; min-height:0;}
   .result{
-    background:#fff; border:1.5px solid var(--blue-2); border-radius:22px;
-    padding:22px 16px; text-align:center; margin-top:14px; box-shadow:var(--shadow);
+    background:#fff; border:1.5px solid var(--blue-2); border-radius:24px;
+    padding:26px 18px; text-align:center; margin-top:0; box-shadow:var(--shadow);
   }
   .result .r-ok{
-    width:46px; height:46px; border-radius:50%; background:var(--blue-soft);
-    display:grid; place-items:center; margin:0 auto 10px; font-size:22px;
+    width:48px; height:48px; border-radius:50%; background:var(--blue-soft);
+    display:grid; place-items:center; margin:0 auto 10px; font-size:23px;
   }
-  .result strong{display:block; font-size:17px; font-weight:800; margin-bottom:5px; color:var(--ink); letter-spacing:-.03em;}
-  .result p{font-size:12.8px; color:var(--muted); margin:0 0 13px; line-height:1.58;}
+  .result strong{display:block; font-size:18px; font-weight:800; margin-bottom:5px; color:var(--ink); letter-spacing:-.03em;}
+  .result p{font-size:13px; color:var(--muted); margin:0 0 14px; line-height:1.6;}
   .result .r-btns{display:grid; gap:8px;}
   .result .btn{min-height:50px; font-size:14.5px; border-radius:14px;}
   .result-preview{
-    text-align:left; font-size:11.5px; color:#4B5563; background:#F5F7FA;
+    text-align:left; font-size:11.5px; color:#475569; background:#F5F7FA;
     border-radius:12px; padding:12px 12px; margin:14px 0 0 !important; white-space:pre-wrap; line-height:1.58;
   }
-
-  .contact-direct{
-    display:flex; align-items:center; justify-content:center; gap:6px;
-    font-size:13px; color:var(--muted); margin-top:16px; flex-wrap:wrap; text-align:center;
+  @media (min-width:1000px){
+    .form-card{padding:32px 30px;}
+    .result .r-btns{grid-template-columns:1fr 1fr;}
+    .result .r-btns .btn:first-child{grid-column:1 / -1;}
   }
-  .contact-direct b{color:var(--ink); font-weight:800; letter-spacing:.1px;}
 
   /* ---------- 푸터 ---------- */
-  footer{
-    padding:28px 20px 26px; background:var(--ink); color:#9CA3AF; font-size:11.5px; line-height:1.75;
-  }
-  footer .f-brand{color:#fff; font-weight:800; font-size:14.5px; margin-bottom:6px; display:flex; align-items:center; gap:8px;}
-  footer .f-brand .mark{width:22px; height:22px; border-radius:8px; background:linear-gradient(135deg,var(--blue-2),var(--blue-deep)); display:grid; place-items:center; color:#fff; font-size:12px; font-weight:800;}
+  footer{background:var(--dark); color:#94A3B8; font-size:12.5px; line-height:1.8; padding:40px 0 34px;}
+  footer .f-brand{color:#fff; font-weight:800; font-size:17px; margin-bottom:8px; display:flex; align-items:center; gap:9px; letter-spacing:-.03em;}
+  footer .f-brand .mark{width:26px; height:26px; border-radius:9px; background:linear-gradient(135deg,var(--blue-2),var(--blue-deep)); display:grid; place-items:center; color:#fff; font-size:13px; font-weight:800;}
   footer p{margin:0 0 6px;}
-  footer .f-line{height:1px; background:rgba(255,255,255,.1); margin:13px 0;}
+  footer .f-line{height:1px; background:rgba(255,255,255,.1); margin:18px 0;}
+  footer .f-top{display:grid; gap:20px;}
+  footer .f-links{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; font-weight:600; color:#CBD5E1;}
+  footer .f-links a:hover{color:#fff;}
+  @media (min-width:900px){
+    footer .f-top{grid-template-columns:1.2fr 1fr; align-items:start;}
+    footer .f-links{justify-content:flex-end;}
+  }
 
-  /* ---------- 하단 플로팅 상담 바 ---------- */
+  /* ---------- 모바일 하단 플로팅 상담 바 ---------- */
   .bottom-bar{
     position:fixed; left:50%; transform:translateX(-50%);
     bottom:calc(10px + env(safe-area-inset-bottom, 0px));
-    width:calc(100% - 24px); max-width:456px; z-index:80;
+    width:calc(100% - 24px); max-width:456px; z-index:90;
     background:rgba(255,255,255,.94);
     backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
-    border:1px solid rgba(17,24,39,.08); border-radius:22px;
-    box-shadow:0 12px 34px rgba(17,24,39,.16);
+    border:1px solid rgba(11,18,32,.08); border-radius:22px;
+    box-shadow:0 12px 34px rgba(11,18,32,.16);
     padding:8px;
     display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:7px;
   }
@@ -442,116 +619,120 @@
   .bar-btn.primary .b-ico{display:none;}
   .bar-btn:active{transform:scale(.98);}
 
+  @media (min-width:1000px){
+    body{padding-bottom:0;}
+    .bottom-bar{display:none;}
+  }
   @media (prefers-reduced-motion:reduce){
-    *{scroll-behavior:auto !important; transition:none !important;}
+    *{scroll-behavior:auto !important; transition:none !important; animation:none !important;}
+    .js [data-reveal]{opacity:1 !important; transform:none !important;}
   }
   @media (max-width:360px){
-    .hero h1{font-size:30px;}
-    .price{font-size:34px;}
-    h2{font-size:23px;}
-    .trust span{font-size:10.5px;}
-  }
-  @media (min-width:560px){
-    .hero h1{font-size:36px;}
+    .hero h1{font-size:32px;}
+    .price-main{font-size:40px;}
+    h2{font-size:25px;}
+    .trust span{font-size:11px;}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- 상단바 -->
-  <header class="topbar">
+<!-- 상단 고정 헤더 -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
     <a class="brand" href="#top" aria-label="랜딩하루 홈">
       <span class="mark">L</span> 랜딩하루
     </a>
-    <span class="pill">12월 선착순 2팀</span>
-  </header>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#recommend">추천 업종</a>
+      <a href="#samples">실제 샘플</a>
+      <a href="#pricing">요금제</a>
+      <a href="#process">진행 절차</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="#contact">무료 상담 <span class="arrow">→</span></a>
+  </div>
+</header>
 
-  <!-- ① 히어로 -->
-  <section class="hero" id="top">
-    <span class="eyebrow"><span class="dot"></span>소상공인 · 보험설계사 · 1인 사업자 전용</span>
-    <h1>하루 만에 끝내는,<br><span class="hl">문의 터지는<br>원페이지 랜딩</span></h1>
+<!-- ① 히어로 -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>소상공인 · 보험설계사 · 1인 사업자 전용</span>
+      <h1>하루 만에 끝내는,<br><span class="hl">문의 터지는</span><br>원페이지 랜딩</h1>
 
-    <div class="price-row">
-      <div class="price"><small>단</small>25만 원</div>
-      <span class="price-tag">100만 원대 대비 1/4</span>
-      <div class="price-note">VAT 별도<br>현금영수증 발행</div>
-    </div>
-    <p class="lead">기존 <b>100만 원대 외주 대비 1/4 가격</b>.<br>기획 · 카피 · 디자인 · 접수폼 연동까지 한 번에.<br>로고·사진·가격만 주시면 <b>내일 바로 오픈</b>합니다.</p>
+      <div class="price-row">
+        <div class="price-main">9.9만 원<small>부터</small></div>
+        <span class="price-badge">✦ 풀패키지 25만 원</span>
+        <span class="price-note">VAT 별도 · 현금영수증 발행</span>
+      </div>
+      <p class="lead">기존 <b>100만 원대 외주 대비 최대 1/10 가격</b>.<br>기획 · 카피 · 디자인 · 접수폼 연동까지 한 번에.<br>로고·사진·가격만 주시면 <b>내일 바로 오픈</b>합니다.</p>
 
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#contact">25만 원 랜딩 신청하기</a>
-      <a class="btn btn-soft" href="#samples">샘플 3종 먼저 보기 ↓</a>
-    </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">무료 상담 신청하기</a>
+        <a class="btn btn-soft" href="#samples">샘플 3종 먼저 보기 ↓</a>
+      </div>
 
-    <div class="trust">
-      <span><i>✓</i>1일 완성</span>
-      <span><i>✓</i>모바일 최적화</span>
-      <span><i>✓</i>수정 2회</span>
-      <span><i>✓</i>호스팅 세팅</span>
-    </div>
-
-    <figure class="hero-visual">
-      <img src="assets/hero-mockup.png" alt="모바일 원페이지 랜딩페이지 목업 이미지" width="864" height="1152" loading="eager">
-      <figcaption class="hero-visual-chip">모바일 최적화 · 1일 완성</figcaption>
-    </figure>
-
-    <!-- 샘플 미리보기 3종 (클릭 시 샘플로 이동) -->
-    <div class="hero-thumbs" aria-label="샘플 미리보기">
-      <a class="thumb t-ins" href="sample-insurance.html">
-        <img src="assets/thumb-insurance.png" alt="보험 상담 랜딩 샘플" loading="lazy">
-        <span class="t-tag">보험</span>
-        <b>보장분석</b>
-        <span class="t-go">무료 점검 →</span>
-      </a>
-      <a class="thumb t-beauty" href="sample-beauty.html">
-        <img src="assets/thumb-beauty.png" alt="뷰티 예약 랜딩 샘플" loading="lazy">
-        <span class="t-tag">뷰티</span>
-        <b>네일 · 피부</b>
-        <span class="t-go">예약하기 →</span>
-      </a>
-      <a class="thumb t-local" href="sample-local.html">
-        <img src="assets/thumb-local.png" alt="생활서비스 견적 랜딩 샘플" loading="lazy">
-        <span class="t-tag">생활서비스</span>
-        <b>홈케어</b>
-        <span class="t-go">견적 받기 →</span>
-      </a>
+      <div class="trust">
+        <span><i>✓</i>1일 완성</span>
+        <span><i>✓</i>모바일·PC 반응형</span>
+        <span><i>✓</i>카톡·전화 연결</span>
+        <span><i>✓</i>무료 호스팅 세팅</span>
+      </div>
     </div>
 
-    <p class="hero-note"><b>12월 한정 · 선착순 2팀</b>만 진행합니다.</p>
-  </section>
+    <div class="hero-visual">
+      <figure class="hero-frame">
+        <img src="assets/hero-mockup.png" alt="모바일 원페이지 랜딩페이지 목업 이미지" width="864" height="1152" loading="eager">
+      </figure>
+      <div class="float-card fc-1">
+        <span class="fc-ico" aria-hidden="true">⚡</span>
+        <div><b>평균 제작 24시간</b><span>기획 → 시안 → 오픈</span></div>
+      </div>
+      <div class="float-card fc-2">
+        <span class="fc-ico" aria-hidden="true">📱</span>
+        <div><b>모바일 · PC 반응형</b><span>폰·PC 모두 최적화</span></div>
+      </div>
+      <div class="float-card fc-3">
+        <span class="fc-ico" aria-hidden="true">💡</span>
+        <div><b>9.9만 원부터</b><span>12월 선착순 2팀</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ② 이런 분께 추천 -->
-  <section id="recommend">
-    <div class="sec-head">
+<!-- ② 이런 분께 추천 -->
+<section class="section soft" id="recommend">
+  <div class="container">
+    <div class="sec-head" data-reveal>
       <span class="kicker">이런 분께 추천</span>
       <h2>광고는 봤는데,<br>문의가 안 오시나요?</h2>
       <p class="sec-desc">블로그·인스타 DM·전단 대신, 고객이 <b>3초 안에 이해하고 바로 신청하는 1장</b>이 필요할 때.</p>
     </div>
 
     <div class="who-grid">
-      <div class="who">
+      <div class="who" data-reveal style="--d:.05s">
         <div class="ico" aria-hidden="true">🛡️</div>
         <div>
           <h3>보험설계사 · 재무설계사</h3>
           <p>“보장분석 받아보세요”를 링크 하나로. 30초 점검 폼으로 상담 신청을 받으세요.</p>
         </div>
       </div>
-      <div class="who">
+      <div class="who" data-reveal style="--d:.12s">
         <div class="ico" aria-hidden="true">💅</div>
         <div>
           <h3>동네 매장 · 뷰티 · 카페 · 학원</h3>
           <p>가격표와 예약 버튼이 한 페이지에. 네이버·카톡·전화 예약으로 바로 연결됩니다.</p>
         </div>
       </div>
-      <div class="who">
+      <div class="who" data-reveal style="--d:.19s">
         <div class="ico" aria-hidden="true">🏠</div>
         <div>
           <h3>렌탈 · 상조 · 가전 판매</h3>
           <p>복잡한 조건은 덜어내고, 핵심 혜택과 신청 폼만 남겨 문의 전환을 높입니다.</p>
         </div>
       </div>
-      <div class="who">
+      <div class="who" data-reveal style="--d:.26s">
         <div class="ico" aria-hidden="true">💼</div>
         <div>
           <h3>1인 사업자 · 프리랜서</h3>
@@ -559,288 +740,356 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ③ 실제 제작 샘플 3종 -->
-  <section id="samples">
-    <div class="sec-head">
+<!-- ③ 실제 제작 샘플 3종 -->
+<section class="section" id="samples">
+  <div class="container">
+    <div class="sec-head" data-reveal>
       <span class="kicker">실제 제작 샘플 3종</span>
       <h2>말보다 실물.<br>직접 눌러 보세요.</h2>
       <p class="sec-desc">아래 샘플은 모두 <b>클릭·입력이 실제로 동작</b>합니다. 업종만 바꾸면 그대로 사장님 랜딩이 됩니다.</p>
     </div>
 
-    <a class="sample-card" href="sample-insurance.html">
-      <div class="sample-thumb">
-        <img src="assets/thumb-insurance.png" alt="보험 상담 랜딩 샘플 미리보기" loading="lazy">
-        <span class="prev-tag">보험설계사 · 보장분석</span>
-        <div class="prev-title">내 보험료<br>새는 돈 30초 점검</div>
-      </div>
-      <div class="sample-info">
-        <h3>보험 상담 랜딩</h3>
-        <p>고민 3가지 체크 · 월 보험료 절감 사례 · 상담 신청 폼 + 개인정보 동의</p>
-        <div class="sample-foot">
-          <span class="sample-link">샘플 열어보기 →</span>
-          <span class="sample-meta">무료 점검 신청 · 상담 폼</span>
+    <div class="sample-grid">
+      <a class="sample-card" href="sample-insurance.html" data-reveal style="--d:.05s">
+        <div class="sample-thumb">
+          <img src="assets/thumb-insurance.png" alt="보험 상담 랜딩 샘플 미리보기" loading="lazy">
+          <span class="prev-tag">보험설계사 · 보장분석</span>
+          <div class="prev-title">내 보험료<br>새는 돈 30초 점검</div>
         </div>
-      </div>
-    </a>
+        <div class="sample-info">
+          <h3>보험 상담 랜딩</h3>
+          <p>고민 3가지 체크 · 월 보험료 절감 사례 · 상담 신청 폼 + 개인정보 동의</p>
+          <div class="sample-foot">
+            <span class="sample-link">샘플 열어보기 <span class="arr">→</span></span>
+            <span class="sample-meta">무료 점검 · 상담 폼</span>
+          </div>
+        </div>
+      </a>
 
-    <a class="sample-card" href="sample-beauty.html">
-      <div class="sample-thumb">
-        <img src="assets/thumb-beauty.png" alt="뷰티·네일 예약 랜딩 샘플 미리보기" loading="lazy">
-        <span class="prev-tag">동네 뷰티 · 네일 · 피부</span>
-        <div class="prev-title">12월 첫 방문<br>30% 체험가</div>
-      </div>
-      <div class="sample-info">
-        <h3>뷰티·네일 예약 랜딩</h3>
-        <p>첫 방문 체험가 메뉴표 · 시술 포인트 · 예약 폼 · 네이버·카톡 예약 바</p>
-        <div class="sample-foot">
-          <span class="sample-link">샘플 열어보기 →</span>
-          <span class="sample-meta">카톡 예약 · 시술 메뉴표</span>
+      <a class="sample-card" href="sample-beauty.html" data-reveal style="--d:.13s">
+        <div class="sample-thumb">
+          <img src="assets/thumb-beauty.png" alt="뷰티·네일 예약 랜딩 샘플 미리보기" loading="lazy">
+          <span class="prev-tag">동네 뷰티 · 네일 · 피부</span>
+          <div class="prev-title">12월 첫 방문<br>30% 체험가</div>
         </div>
-      </div>
-    </a>
+        <div class="sample-info">
+          <h3>뷰티·네일 예약 랜딩</h3>
+          <p>첫 방문 체험가 메뉴표 · 시술 포인트 · 예약 폼 · 네이버·카톡 예약 바</p>
+          <div class="sample-foot">
+            <span class="sample-link">샘플 열어보기 <span class="arr">→</span></span>
+            <span class="sample-meta">카톡 예약 · 메뉴표</span>
+          </div>
+        </div>
+      </a>
 
-    <a class="sample-card" href="sample-local.html">
-      <div class="sample-thumb">
-        <img src="assets/thumb-local.png" alt="생활서비스 견적 랜딩 샘플 미리보기" loading="lazy">
-        <span class="prev-tag">생활서비스 · 청소 · 렌탈</span>
-        <div class="prev-title">추가요금 없는<br>정찰제 견적</div>
-      </div>
-      <div class="sample-info">
-        <h3>생활서비스 견적 랜딩</h3>
-        <p>3단계 간편 견적 계산기 · 정찰제 약속 · 즉시 전화·문자 문의 바</p>
-        <div class="sample-foot">
-          <span class="sample-link">샘플 열어보기 →</span>
-          <span class="sample-meta">3단계 견적 계산 · 전화·문자</span>
+      <a class="sample-card" href="sample-local.html" data-reveal style="--d:.21s">
+        <div class="sample-thumb">
+          <img src="assets/thumb-local.png" alt="생활서비스 견적 랜딩 샘플 미리보기" loading="lazy">
+          <span class="prev-tag">생활서비스 · 청소 · 렌탈</span>
+          <div class="prev-title">추가요금 없는<br>정찰제 견적</div>
         </div>
-      </div>
-    </a>
+        <div class="sample-info">
+          <h3>생활서비스 견적 랜딩</h3>
+          <p>3단계 간편 견적 계산기 · 정찰제 약속 · 즉시 전화·문자 문의 바</p>
+          <div class="sample-foot">
+            <span class="sample-link">샘플 열어보기 <span class="arr">→</span></span>
+            <span class="sample-meta">3단계 견적 계산 · 전화·문자</span>
+          </div>
+        </div>
+      </a>
+    </div>
 
     <p class="sample-note">※ 샘플의 상호·가격·후기는 모두 예시이며, 실제 제작 시 사장님 자료로 교체됩니다.</p>
-  </section>
+  </div>
+</section>
 
-  <!-- ④ 포함 내역 -->
-  <section id="included">
-    <div class="sec-head">
-      <span class="kicker dark">25만 원에 다 들어갑니다</span>
-      <h2>기획부터 오픈까지<br>이거 하나면 끝.</h2>
+<!-- ④ 요금제 (딥다크 풀폭) -->
+<section class="section dark" id="pricing">
+  <div class="container">
+    <div class="sec-head center" data-reveal style="text-align:center;">
+      <span class="kicker dark">2단 요금제 · 가격표</span>
+      <h2>9.9만 원 라이트부터,<br>25만 원 풀패키지까지.</h2>
+      <p class="sec-desc" style="margin-left:auto; margin-right:auto;">가볍게 시작하고 싶다면 <b>라이트</b>, 문의 전환까지 제대로 잡고 싶다면 <b>풀패키지</b>.</p>
     </div>
 
-    <div class="price-card">
-      <div class="pc-label">원페이지 랜딩 제작 대행</div>
-      <div class="pc-amount">25만 원 <small>/ VAT 별도</small></div>
-      <div class="pc-sub">기존 100만 원대 외주 대비 1/4 가격</div>
-      <ul>
-        <li>선금 50%(12.5만 원) 입금 후 제작 시작</li>
-        <li>오픈 후 잔금 50%(12.5만 원)</li>
-        <li>현금영수증 발행 가능</li>
-        <li>12월 한정 · 선착순 2팀</li>
-      </ul>
-      <div class="pc-orn">※ 도메인은 원하실 때만 별도 구매(연 1~2만 원대), 무료 주소도 가능합니다.</div>
+    <div class="pricing-common" data-reveal>
+      <span><i>✓</i>VAT 별도</span>
+      <span><i>✓</i>현금영수증 발행 가능</span>
+      <span><i>✓</i>하루 완성</span>
+      <span><i>✓</i>무료 호스팅 세팅</span>
+      <span><i>✓</i>모바일 · PC 반응형</span>
     </div>
 
-    <div class="inc-list">
-      <div class="inc">
-        <div class="chk" aria-hidden="true">✓</div>
-        <div><h3>기획 · 카피라이팅</h3><p>업종에 맞는 제목·혜택·버튼 문구까지. “뭘 써야 할지” 고민 없이.</p></div>
+    <div class="plan-grid">
+      <!-- LIGHT -->
+      <div class="plan plan-light" data-reveal style="--d:.05s">
+        <span class="plan-label">LIGHT · 라이트</span>
+        <h3 class="plan-name">가볍게 바로 시작하는 랜딩</h3>
+        <div class="plan-price"><strong>9.9만 원</strong><small>/ VAT 별도</small></div>
+        <p class="plan-sub">부담 없이 첫 랜딩을 띄워 보고 싶은 분께.</p>
+        <ul class="plan-list">
+          <li>하루 완성</li>
+          <li>핵심 4~5개 섹션</li>
+          <li>모바일 + PC 반응형</li>
+          <li>카톡 · 전화 · 외부예약 버튼 연결</li>
+          <li>수정 1회</li>
+          <li>무료 호스팅 세팅</li>
+        </ul>
+        <button type="button" class="btn btn-outline-light js-plan" data-plan="라이트 (9.9만 원)">라이트로 상담 신청하기</button>
+        <p class="plan-foot">VAT 별도 · 현금영수증 발행 가능</p>
       </div>
-      <div class="inc">
-        <div class="chk" aria-hidden="true">✓</div>
-        <div><h3>모바일 퍼스트 디자인</h3><p>손님 90%가 보는 폰 화면 기준으로 설계하고, PC에서도 깔끔하게.</p></div>
-      </div>
-      <div class="inc">
-        <div class="chk" aria-hidden="true">✓</div>
-        <div><h3>접수폼 + 카톡·전화 버튼 연동</h3><p>상담 신청 폼, 전화 걸기, 문자, 카카오톡 링크를 하단 고정 바에.</p></div>
-      </div>
-      <div class="inc">
-        <div class="chk" aria-hidden="true">✓</div>
-        <div><h3>무료 호스팅 세팅<span class="free">무료</span></h3><p>GitHub Pages · Netlify 등 무료 호스팅에 올려 바로 주소를 드립니다.</p></div>
-      </div>
-      <div class="inc">
-        <div class="chk" aria-hidden="true">✓</div>
-        <div><h3>수정 2회 포함</h3><p>문구·가격·사진 교체 2회까지. 오픈 후에도 급한 오타는 말씀해 주세요.</p></div>
-      </div>
-      <div class="inc">
-        <div class="chk" aria-hidden="true">✓</div>
-        <div><h3>인수인계 매뉴얼</h3><p>가격·문구를 직접 바꾸는 방법을 1페이지로 정리해 드립니다.</p></div>
+
+      <!-- PRO -->
+      <div class="plan plan-pro" data-reveal style="--d:.13s">
+        <span class="badge-best">★ BEST 추천</span>
+        <span class="plan-label">PRO · 풀패키지 <span class="pill">BEST</span></span>
+        <h3 class="plan-name">업종 맞춤 카피 + 전체 섹션 풀패키지</h3>
+        <div class="plan-price"><strong>25만 원</strong><small>/ VAT 별도</small></div>
+        <p class="plan-sub">문의 전환까지 제대로 세팅하는 추천 플랜.</p>
+        <ul class="plan-list">
+          <li>업종 맞춤 카피라이팅 + 전체 섹션</li>
+          <li>상담 신청 폼 · 견적 계산기 등 인터랙션 포함</li>
+          <li>무료 호스팅 + 도메인 연결 가이드</li>
+          <li>수정 2회</li>
+          <li>인수인계 매뉴얼</li>
+          <li>하루 완성 · 모바일 + PC 반응형</li>
+        </ul>
+        <button type="button" class="btn btn-primary js-plan" data-plan="풀패키지 (25만 원)">풀패키지로 상담 신청하기</button>
+        <p class="plan-foot">선금 50%(12.5만 원) 입금 후 시작 → 오픈 확인 후 잔금 50%(12.5만 원)<br>VAT 별도 · 현금영수증 발행 가능</p>
       </div>
     </div>
-  </section>
 
-  <!-- ⑤ 진행 절차 -->
-  <section id="process">
-    <div class="sec-head">
-      <span class="kicker dark">진행 절차</span>
+    <p class="pricing-note" data-reveal>※ 도메인은 원하실 때만 별도 구매(연 1~2만 원대)이며, 무료 주소(예: ○○○.github.io)도 가능합니다.<br>모든 플랜 12월 한정 · 선착순 2팀.</p>
+  </div>
+</section>
+
+<!-- ⑤ 진행 절차 -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">진행 절차</span>
       <h2>문의부터 오픈까지<br>딱 1일.</h2>
       <p class="sec-desc">복잡한 회의·기획서 없이, 카톡 몇 줄이면 끝납니다.</p>
     </div>
 
     <div class="steps">
-      <div class="step">
+      <div class="step" data-reveal style="--d:.04s">
         <div class="num">01</div>
         <div class="s-body">
           <h3>문의</h3>
           <p>전화·카톡·아래 신청 폼으로 “어떤 업종인지”만 알려주세요. 샘플과 견적을 바로 보내드립니다.</p>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-reveal style="--d:.10s">
         <div class="num">02</div>
         <div class="s-body">
           <h3>자료 전달<span class="when">10분이면 충분</span></h3>
           <p>로고·사진 2~4장, 메뉴/가격 3~5개, 연락처와 위치만 보내주시면 나머지는 저희가 정리합니다.</p>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-reveal style="--d:.16s">
         <div class="num">03</div>
         <div class="s-body">
           <h3>1일 내 시안 전달</h3>
-          <p>모바일에서 바로 열리는 링크로 완성 시안을 보여드립니다. 마음에 안 들면 전부 다시 잡아도 됩니다.</p>
+          <p>모바일·PC에서 바로 열리는 링크로 완성 시안을 보여드립니다. 마음에 안 들면 전부 다시 잡아도 됩니다.</p>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-reveal style="--d:.22s">
         <div class="num">04</div>
         <div class="s-body">
-          <h3>수정 2회</h3>
-          <p>문구·색상·사진 교체를 2회까지 반영합니다. 카톡으로 “여기만 바꿔요” 한 줄이면 OK.</p>
+          <h3>수정 1~2회</h3>
+          <p>라이트 1회 · 풀패키지 2회까지 문구·색상·사진 교체를 반영합니다. 카톡으로 “여기만 바꿔요” 한 줄이면 OK.</p>
         </div>
       </div>
-      <div class="step">
+      <div class="step" data-reveal style="--d:.28s">
         <div class="num">05</div>
         <div class="s-body">
           <h3>오픈 · 잔금</h3>
-          <p>호스팅에 올리고 접수 알림을 세팅해 드립니다. 오픈 확인 후 잔금 50%를 결제하시면 끝.</p>
+          <p>호스팅에 올리고 접수 알림을 세팅해 드립니다. 오픈 확인 후 잔금을 결제하시면 끝.</p>
         </div>
       </div>
     </div>
 
-    <div class="flow-strip" aria-label="제작 일정 요약">
+    <div class="flow-strip" aria-label="제작 일정 요약" data-reveal>
       <span>오늘<em>문의 · 자료 전달</em></span>
       <i>→</i>
       <span>내일<em>시안 · 수정</em></span>
       <i>→</i>
       <span>모레<em>오픈</em></span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="sec-head">
+<!-- FAQ -->
+<section class="section soft" id="faq">
+  <div class="container faq-layout">
+    <div class="sec-head" data-reveal>
       <span class="kicker">자주 묻는 질문</span>
       <h2>궁금한 건 먼저<br>확인하세요.</h2>
+      <p class="sec-desc">더 궁금한 점은 <b>무료 상담</b>으로 편하게 물어보세요.</p>
     </div>
-    <details open>
-      <summary>정말 하루 만에 되나요?</summary>
-      <div class="ans">네. 자료가 준비된 경우 평균 반나절~하루면 시안을 받아보실 수 있습니다. 사진·가격만 정리해 주시면 바로 시작합니다.</div>
-    </details>
-    <details>
-      <summary>사진이 없는데 괜찮을까요?</summary>
-      <div class="ans">휴대폰 사진 2~3장으로 충분합니다. 없으면 텍스트·컬러 기반으로 깔끔하게 디자인해 드립니다. 로고가 없어도 글자 로고로 만들어 드려요.</div>
-    </details>
-    <details>
-      <summary>호스팅·도메인 비용은 얼마나 드나요?</summary>
-      <div class="ans">무료 호스팅으로 세팅해 드리기 때문에 추가 비용이 없습니다. 원하시면 도메인도 연결해 드리며, 도메인 구입비(연 1~2만 원대)는 사장님 명의로 직접 결제하시면 됩니다.</div>
-    </details>
-    <details>
-      <summary>결제는 어떻게 하나요?</summary>
-      <div class="ans">선금 50%(12.5만 원) 입금 후 제작을 시작하고, 오픈 확인 후 잔금 50%(12.5만 원)를 결제합니다. 현금영수증 발행 가능합니다.</div>
-    </details>
-    <details>
-      <summary>보험·의료·뷰티 랜딩은 표현 규정이 걱정돼요.</summary>
-      <div class="ans">보험 상품 권유·확정 수익·과장 효능 표현은 넣지 않습니다. 사례는 “가상 예시”로 표기하고, 개인정보 수집·이용 동의 문구를 기본으로 넣어 드립니다.</div>
-    </details>
-  </section>
-
-  <!-- ⑥ 신청 폼 -->
-  <section id="contact">
-    <div class="sec-head">
-      <span class="kicker dark">12월 선착순 2팀</span>
-      <h2>25만 원 랜딩,<br>지금 신청하세요.</h2>
-      <p class="sec-desc">아래 내용만 남겨주시면 <b>오늘 안에</b> 샘플과 견적을 보내드립니다.</p>
+    <div class="faq-list" data-reveal style="--d:.08s">
+      <details open>
+        <summary>정말 하루 만에 되나요?</summary>
+        <div class="ans">네. 자료가 준비된 경우 평균 반나절~하루면 시안을 받아보실 수 있습니다. 사진·가격만 정리해 주시면 바로 시작합니다.</div>
+      </details>
+      <details>
+        <summary>라이트(9.9만 원)와 풀패키지(25만 원) 차이가 뭐예요?</summary>
+        <div class="ans">라이트는 핵심 4~5개 섹션과 수정 1회로 가볍게 시작하는 플랜입니다. 풀패키지는 업종 맞춤 카피라이팅과 전체 섹션, 상담 신청 폼·견적 계산기 같은 인터랙션, 도메인 연결 가이드, 수정 2회, 인수인계 매뉴얼까지 모두 포함합니다.</div>
+      </details>
+      <details>
+        <summary>사진이 없는데 괜찮을까요?</summary>
+        <div class="ans">휴대폰 사진 2~3장으로 충분합니다. 없으면 텍스트·컬러 기반으로 깔끔하게 디자인해 드립니다. 로고가 없어도 글자 로고로 만들어 드려요.</div>
+      </details>
+      <details>
+        <summary>호스팅·도메인 비용은 얼마나 드나요?</summary>
+        <div class="ans">무료 호스팅으로 세팅해 드리기 때문에 추가 비용이 없습니다. 원하시면 도메인도 연결해 드리며, 도메인 구입비(연 1~2만 원대)는 사장님 명의로 직접 결제하시면 됩니다. 도메인 연결 가이드는 풀패키지에 포함됩니다.</div>
+      </details>
+      <details>
+        <summary>결제는 어떻게 하나요?</summary>
+        <div class="ans">라이트 9.9만 원, 풀패키지 25만 원 모두 VAT 별도이며 현금영수증 발행이 가능합니다. 풀패키지는 선금 50%(12.5만 원) 입금 후 제작을 시작하고, 오픈 확인 후 잔금 50%(12.5만 원)를 결제합니다.</div>
+      </details>
+      <details>
+        <summary>보험·의료·뷰티 랜딩은 표현 규정이 걱정돼요.</summary>
+        <div class="ans">보험 상품 권유·확정 수익·과장 효능 표현은 넣지 않습니다. 사례는 “가상 예시”로 표기하고, 개인정보 수집·이용 동의 문구를 기본으로 넣어 드립니다.</div>
+      </details>
     </div>
+  </div>
+</section>
 
-    <form class="form-card" id="applyForm" novalidate>
-      <div class="field">
-        <label for="f-name">성함 / 업체명 <span class="req">*</span></label>
-        <input type="text" id="f-name" name="name" placeholder="예: 홍길동 / ○○네일" autocomplete="name" required>
+<!-- ⑥ 신청 폼 -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy" data-reveal>
+      <div class="sec-head">
+        <span class="kicker">12월 선착순 2팀</span>
+        <h2>9.9만 원부터,<br>지금 신청하세요.</h2>
+        <p class="sec-desc">아래 내용만 남겨주시면 <b>오늘 안에</b> 샘플과 견적을 보내드립니다.</p>
       </div>
-      <div class="field">
-        <label for="f-phone">연락처 <span class="req">*</span></label>
-        <input type="tel" id="f-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
+      <ul class="contact-perks">
+        <li><i>✓</i>상담비 0원 · 부담 없이 플랜 비교</li>
+        <li><i>✓</i>오늘 안에 샘플과 견적 회신</li>
+        <li><i>✓</i>라이트 9.9만 / 풀패키지 25만 (VAT 별도)</li>
+      </ul>
+      <div class="contact-direct-box">
+        <span class="cd-ico" aria-hidden="true">📞</span>
+        <div>
+          <small>전화로 바로 문의</small>
+          <b data-fill="phone">010-XXXX-XXXX</b>
+        </div>
       </div>
-      <div class="field">
-        <label for="f-biz">업종 <span class="req">*</span></label>
-        <select id="f-biz" name="biz" required>
-          <option value="" selected disabled>선택해 주세요</option>
-          <option>보험설계사 · 재무설계사</option>
-          <option>뷰티 · 네일 · 피부관리 · 미용실</option>
-          <option>청소 · 생활서비스 · 렌탈</option>
-          <option>상조 · 가전 판매</option>
-          <option>매장 · 카페 · 학원</option>
-          <option>기타 (직접 입력)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-style">원하는 스타일</label>
-        <select id="f-style" name="style">
-          <option>보험 상담형 (샘플 1)</option>
-          <option>뷰티·예약형 (샘플 2)</option>
-          <option>생활서비스·견적형 (샘플 3)</option>
-          <option>아직 모름 — 추천해 주세요</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-msg">하고 싶은 말 (선택)</label>
-        <textarea id="f-msg" name="msg" placeholder="예: 12/24까지 오픈하고 싶어요 / 네이버 예약 링크는 https://..."></textarea>
-      </div>
-
-      <label class="agree" for="f-agree">
-        <input type="checkbox" id="f-agree" name="agree" required>
-        <span><b>[필수] 개인정보 수집·이용 동의</b>
-          <span class="sub">항목: 성함·연락처 / 목적: 랜딩 제작 상담 및 견적 안내 / 보유: 상담 후 3개월</span>
-        </span>
-      </label>
-
-      <p class="form-err" id="formErr" role="alert" hidden></p>
-      <button class="btn btn-primary" type="submit">무료 상담 신청하기</button>
-    </form>
-
-    <div class="result" id="result" hidden role="status" aria-live="polite">
-      <div class="r-ok" aria-hidden="true">✅</div>
-      <strong>신청 내용이 정리됐어요!</strong>
-      <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 바로 확인하고 답장드릴게요.</p>
-      <div class="r-btns">
-        <a class="btn btn-primary" id="smsLink" href="#">문자로 보내기</a>
-        <a class="btn btn-ghost" id="kakaoLink" href="#contact">카톡으로 보내기</a>
-        <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
-      </div>
-      <p class="result-preview" id="resultPreview"></p>
     </div>
 
-    <p class="contact-direct">전화로 바로 문의 <b data-fill="phone">010-XXXX-XXXX</b></p>
-  </section>
+    <div class="form-col" data-reveal style="--d:.08s">
+      <form class="form-card" id="applyForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">성함 / 업체명 <span class="req">*</span></label>
+            <input type="text" id="f-name" name="name" placeholder="예: 홍길동 / ○○네일" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">연락처 <span class="req">*</span></label>
+            <input type="tel" id="f-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-biz">업종 <span class="req">*</span></label>
+          <select id="f-biz" name="biz" required>
+            <option value="" selected disabled>선택해 주세요</option>
+            <option>보험설계사 · 재무설계사</option>
+            <option>뷰티 · 네일 · 피부관리 · 미용실</option>
+            <option>청소 · 생활서비스 · 렌탈</option>
+            <option>상조 · 가전 판매</option>
+            <option>매장 · 카페 · 학원</option>
+            <option>기타 (직접 입력)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-plan">원하는 플랜</label>
+            <select id="f-plan" name="plan">
+              <option>아직 모름 — 추천해 주세요</option>
+              <option>라이트 (9.9만 원)</option>
+              <option>풀패키지 (25만 원)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-style">원하는 스타일</label>
+            <select id="f-style" name="style">
+              <option>보험 상담형 (샘플 1)</option>
+              <option>뷰티·예약형 (샘플 2)</option>
+              <option>생활서비스·견적형 (샘플 3)</option>
+              <option>아직 모름 — 추천해 주세요</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg">하고 싶은 말 (선택)</label>
+          <textarea id="f-msg" name="msg" placeholder="예: 12/24까지 오픈하고 싶어요 / 네이버 예약 링크는 https://..."></textarea>
+        </div>
 
-  <footer>
-    <div class="f-brand"><span class="mark">L</span> 랜딩하루</div>
-    <p>원페이지 랜딩 제작 대행 · 하루 만에 오픈</p>
-    <p>대표 김다혜 <span data-fill="bizno">사업자등록번호 ○○○-○○-○○○○○</span></p>
-    <p>문의 <span data-fill="phone">010-XXXX-XXXX</span></p>
+        <label class="agree" for="f-agree">
+          <input type="checkbox" id="f-agree" name="agree" required>
+          <span><b>[필수] 개인정보 수집·이용 동의</b>
+            <span class="sub">항목: 성함·연락처 / 목적: 랜딩 제작 상담 및 견적 안내 / 보유: 상담 후 3개월</span>
+          </span>
+        </label>
+
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" style="width:100%;">무료 상담 신청하기</button>
+      </form>
+
+      <div class="result" id="result" hidden role="status" aria-live="polite">
+        <div class="r-ok" aria-hidden="true">✅</div>
+        <strong>신청 내용이 정리됐어요!</strong>
+        <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 바로 확인하고 답장드릴게요.</p>
+        <div class="r-btns">
+          <a class="btn btn-primary" id="smsLink" href="#">문자로 보내기</a>
+          <a class="btn btn-ghost" id="kakaoLink" href="#contact">카톡으로 보내기</a>
+          <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
+        </div>
+        <p class="result-preview" id="resultPreview"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-top">
+      <div>
+        <div class="f-brand"><span class="mark">L</span> 랜딩하루</div>
+        <p>원페이지 랜딩 제작 대행 · 하루 만에 오픈</p>
+        <p>대표 김다혜 <span data-fill="bizno">사업자등록번호 ○○○-○○-○○○○○</span></p>
+        <p>문의 <span data-fill="phone">010-XXXX-XXXX</span></p>
+      </div>
+      <div class="f-links">
+        <a href="#recommend">추천 업종</a>
+        <a href="#samples">실제 샘플</a>
+        <a href="#pricing">요금제</a>
+        <a href="#process">진행 절차</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">무료 상담</a>
+      </div>
+    </div>
     <div class="f-line"></div>
     <p>※ 본 페이지의 샘플 상호·가격·후기는 이해를 돕기 위한 예시입니다.</p>
     <p>© 2026 랜딩하루. All rights reserved.</p>
-  </footer>
-</div>
+  </div>
+</footer>
 
-<!-- 하단 플로팅 상담 바 -->
+<!-- 모바일 하단 플로팅 상담 바 -->
 <nav class="bottom-bar" aria-label="빠른 상담">
-  <!-- [교체 불필요] href는 아래 CONFIG로 자동 채워집니다 -->
   <a class="bar-btn" id="barCall" href="tel:010-XXXX-XXXX">
     <span class="b-ico" aria-hidden="true">📞</span>전화 상담
   </a>
   <a class="bar-btn" id="barKakao" href="#contact">
     <span class="b-ico" aria-hidden="true">💬</span>카톡 문의
   </a>
-  <a class="bar-btn primary" href="#contact">랜딩 신청하기</a>
+  <a class="bar-btn primary" href="#contact">무료 상담 신청</a>
 </nav>
 
 <script>
@@ -877,7 +1126,41 @@ const CONFIG = {
     barKakao.rel = 'noopener';
   }
 
-  // 2) 신청 폼 ------------------------------------------------------------
+  // 2) 헤더 스크롤 그림자 -------------------------------------------------
+  var header = document.getElementById('siteHeader');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 3) 스크롤 리빌 모션 ---------------------------------------------------
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // 4) 요금제 버튼 → 폼 플랜 자동 선택 ------------------------------------
+  document.querySelectorAll('.js-plan').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var planSel = document.getElementById('f-plan');
+      if (planSel) planSel.value = btn.getAttribute('data-plan');
+      var contact = document.getElementById('contact');
+      if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // 5) 신청 폼 ------------------------------------------------------------
   var form = document.getElementById('applyForm');
   var errEl = document.getElementById('formErr');
   var result = document.getElementById('result');
@@ -898,10 +1181,11 @@ const CONFIG = {
 
   function buildMessage(data) {
     var lines = [
-      '[랜딩하루 25만 원 랜딩 신청]',
+      '[랜딩하루 랜딩 신청]',
       '성함/업체명: ' + data.name,
       '연락처: ' + data.phone,
       '업종: ' + data.biz,
+      '희망 플랜: ' + data.plan,
       '원하는 스타일: ' + data.style
     ];
     if (data.msg) lines.push('요청사항: ' + data.msg);
@@ -917,12 +1201,14 @@ const CONFIG = {
       var elName = document.getElementById('f-name');
       var elPhone = document.getElementById('f-phone');
       var elBiz = document.getElementById('f-biz');
+      var elPlan = document.getElementById('f-plan');
       var elStyle = document.getElementById('f-style');
       var elMsg = document.getElementById('f-msg');
       var elAgree = document.getElementById('f-agree');
       var name = elName.value.trim();
       var phone = elPhone.value.trim();
       var biz = elBiz.value;
+      var plan = elPlan ? elPlan.value : '';
       var style = elStyle.value;
       var msg = elMsg.value.trim();
       var agree = elAgree.checked;
@@ -933,7 +1219,7 @@ const CONFIG = {
       if (!biz) { showError('업종을 선택해 주세요.'); elBiz.focus(); return; }
       if (!agree) { showError('개인정보 수집·이용 동의에 체크해 주세요.'); elAgree.focus(); return; }
 
-      lastMessage = buildMessage({ name: name, phone: phone, biz: biz, style: style, msg: msg });
+      lastMessage = buildMessage({ name: name, phone: phone, biz: biz, plan: plan, style: style, msg: msg });
 
       preview.textContent = lastMessage;
       smsLink.href = smsHref + '?body=' + encodeURIComponent(lastMessage);
