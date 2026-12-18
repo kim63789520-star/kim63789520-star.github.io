@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C2D4F">
+<title>12월 첫 방문 30% 체험가 · 릴리 네일 & 래쉬</title>
+<meta name="description" content="12월 첫 방문 고객님께 30% 체험가. 젤네일·속눈썹 펌·피부관리·왁싱 예약. 1:1 예약제 운영, 카톡·네이버 예약 환영.">
+<!--
+  ============================================================
+  샘플 랜딩 #2 — 동네 뷰티 · 네일/피부관리 예약
+  ------------------------------------------------------------
+  [수정 가이드]
+  · 연락처·카톡·네이버 예약 링크: 아래 <script> CONFIG만 바꾸세요.
+  · 상호·메뉴·가격·후기는 모두 예시입니다. 실제 정보로 교체.
+  · 분위기 카드의 사진 자리는 background-gradient를 실제 사진
+    (background-image:url('...'))으로 바꾸면 됩니다.
+  ============================================================
+-->
+<style>
+  :root{
+    --rose:#C2547E;
+    --rose-dark:#8E2F55;
+    --rose-soft:#FCE9F0;
+    --cream:#FFF9F5;
+    --gold:#E8B04B;
+    --ink:#2B1B24;
+    --muted:#7E6572;
+    --line:#F0E2E8;
+    --bar-h:68px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth; scroll-padding-top:60px;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    color:var(--ink); line-height:1.62; background:#F3E9ED;
+    word-break:keep-all; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
+  .wrap{
+    max-width:480px; margin:0 auto; background:var(--cream); min-height:100vh;
+    box-shadow:0 0 70px rgba(124,45,79,.18); position:relative; overflow:hidden;
+    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
+  }
+  @media (max-width:520px){ body{background:var(--cream);} .wrap{box-shadow:none;} }
+
+  .sample-ribbon{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:#6E2746; color:#F3D5E1; font-size:11.5px; padding:8px 14px;
+  }
+  .sample-ribbon a{color:#fff; font-weight:700;}
+  .sample-ribbon .tag{background:rgba(255,255,255,.16); color:#fff; font-weight:800; padding:2px 7px; border-radius:999px; font-size:10.5px;}
+
+  /* 히어로 */
+  .hero{
+    position:relative; color:#fff; padding:32px 20px 28px; overflow:hidden;
+    background:
+      radial-gradient(420px 260px at 100% 0%, rgba(255,214,224,.5), transparent 62%),
+      radial-gradient(380px 220px at -5% 95%, rgba(232,176,75,.32), transparent 62%),
+      linear-gradient(160deg,#5E2140 0%, #8E2F55 55%, #B4486F 100%);
+  }
+  .hero .blob{
+    position:absolute; width:220px; height:220px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.18); right:-80px; top:-70px; pointer-events:none;
+  }
+  .hero .blob.b2{width:320px; height:320px; right:-130px; top:-120px; opacity:.6;}
+  .hero > *{position:relative; z-index:1;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.24);
+    color:#FFE7EF; border-radius:999px; padding:5px 11px; margin-bottom:14px;
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:#FFD86B; box-shadow:0 0 8px #FFD86B;}
+  .hero h1{font-size:31px; line-height:1.28; margin:0 0 10px; font-weight:900; letter-spacing:-1px;}
+  .hero h1 .discount{
+    display:inline-block; font-size:44px; line-height:1; color:#FFE08A; letter-spacing:-2px;
+    text-shadow:0 4px 18px rgba(0,0,0,.18);
+  }
+  .hero p.sub{font-size:14px; color:#F3D7E1; margin:10px 0 20px; line-height:1.65;}
+  .hero p.sub b{color:#fff;}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    min-height:54px; width:100%; border-radius:14px; border:0; cursor:pointer;
+    font-size:16px; font-weight:800; letter-spacing:-.2px; padding:0 16px; text-align:center;
+    transition:transform .08s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn-rose{
+    color:#fff; background:linear-gradient(180deg,#E1739D 0%, #C2547E 55%, #A63C65 100%);
+    box-shadow:0 10px 24px rgba(194,84,126,.4), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn-cream{color:#6E2746; background:#FFF3F7; border:1px solid rgba(255,255,255,.5);}
+  .btn-outline{color:#fff; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.3);}
+  .btn-ghost{color:var(--ink); background:#FBF1F5; border:1px solid var(--line);}
+  .hero-cta{display:grid; gap:9px;}
+  .hero-info{display:flex; gap:7px; margin-top:18px; flex-wrap:wrap;}
+  .hero-info span{font-size:11px; font-weight:700; color:#FFE7EF; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:6px 10px;}
+
+  section{padding:40px 20px 6px;}
+  .kicker{display:inline-block; font-size:11.5px; font-weight:800; color:var(--rose-dark); background:var(--rose-soft); padding:5px 10px; border-radius:8px; margin-bottom:10px; letter-spacing:.2px;}
+  h2{font-size:23px; line-height:1.32; margin:0 0 8px; font-weight:900; letter-spacing:-.7px;}
+  .sec-desc{font-size:13.5px; color:var(--muted); margin:0; line-height:1.65;}
+
+  /* 메뉴표 */
+  #menu{background:#fff; margin-top:8px; padding-top:38px; padding-bottom:18px;}
+  .menu-card{background:var(--cream); border:1px solid var(--line); border-radius:20px; padding:6px 6px; box-shadow:0 10px 26px rgba(124,45,79,.07);}
+  .menu-item{
+    display:flex; align-items:center; gap:12px; padding:13px 11px; border-radius:14px; transition:background .15s;
+  }
+  .menu-item + .menu-item{border-top:1px dashed #EFD9E3;}
+  .menu-item .m-body{flex:1; min-width:0;}
+  .menu-item .m-name{font-size:14.5px; font-weight:800; letter-spacing:-.2px; line-height:1.4;}
+  .menu-item .m-name .hot{font-size:9.5px; font-weight:800; color:#fff; background:var(--rose); border-radius:4px; padding:1px 5px; margin-left:5px; vertical-align:2px;}
+  .menu-item .m-desc{font-size:11.5px; color:var(--muted); margin-top:1px; line-height:1.45;}
+  .menu-item .m-price{text-align:right; flex:0 0 auto;}
+  .menu-item .m-old{display:block; font-size:11px; color:#B49AA6; text-decoration:line-through; font-weight:700;}
+  .menu-item .m-now{font-size:16.5px; font-weight:900; color:var(--rose-dark); letter-spacing:-.4px; line-height:1.2;}
+  .menu-item .m-pick{
+    flex:0 0 auto; border:1px solid var(--rose); color:var(--rose-dark); background:#fff;
+    font-size:11px; font-weight:800; border-radius:9px; padding:7px 8px; cursor:pointer; line-height:1.2;
+  }
+  .menu-item .m-pick:active{background:var(--rose); color:#fff;}
+  .menu-note{font-size:11px; color:#9C8590; margin:10px 0 0; line-height:1.6;}
+
+  /* 분위기 포인트 */
+  .mood-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .mood{
+    border-radius:16px; overflow:hidden; position:relative; min-height:136px;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:12px; color:#fff;
+  }
+  .mood.m1{background:radial-gradient(160px 120px at 80% 10%, rgba(255,255,255,.4), transparent 70%), linear-gradient(140deg,#F7A8C4,#C2547E);}
+  .mood.m2{background:radial-gradient(160px 120px at 80% 10%, rgba(255,255,255,.35), transparent 70%), linear-gradient(140deg,#D9B8A8,#9E6B5C);}
+  .mood.m3{background:radial-gradient(160px 120px at 80% 10%, rgba(255,255,255,.35), transparent 70%), linear-gradient(140deg,#C7B6E6,#7A5CA8);}
+  .mood.m4{background:radial-gradient(160px 120px at 80% 10%, rgba(255,255,255,.35), transparent 70%), linear-gradient(140deg,#F3CFA0,#C68A3E);}
+  .mood .m-ico{position:absolute; right:11px; top:10px; font-size:24px; opacity:.92;}
+  .mood .m-num{font-size:10px; font-weight:800; opacity:.85; letter-spacing:.4px; margin-bottom:2px;}
+  .mood .m-title{font-size:14px; font-weight:900; letter-spacing:-.3px; line-height:1.35;}
+  .mood .m-sub{font-size:10.5px; opacity:.9; margin-top:2px; line-height:1.4;}
+  .mood-note{font-size:11px; color:#9C8590; margin:10px 0 0;}
+
+  /* 후기 */
+  .review{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 15px; margin-bottom:9px;
+    box-shadow:0 4px 14px rgba(124,45,79,.04);
+  }
+  .review .r-top{display:flex; align-items:center; gap:6px; margin-bottom:6px;}
+  .review .stars{color:#E8A33D; font-size:12px; letter-spacing:1px;}
+  .review .r-who{font-size:11px; color:var(--muted); font-weight:700;}
+  .review p{font-size:13px; margin:0; line-height:1.6; color:#3E2A34;}
+  .review .r-tag{font-size:10.5px; font-weight:800; color:var(--rose-dark); background:var(--rose-soft); border-radius:5px; padding:2px 6px; display:inline-block; margin-top:8px;}
+
+  /* 예약 폼 */
+  #book{background:linear-gradient(180deg,#FCEFF4 0%, #F8E4EC 100%); margin-top:36px; padding-top:38px; padding-bottom:20px;}
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 16px; box-shadow:0 10px 26px rgba(124,45,79,.09);}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:12.5px; font-weight:800; color:#5A3245; margin-bottom:5px;}
+  .field .req{color:#D9485F;}
+  .field input[type=text], .field input[type=tel], .field input[type=date], .field select{
+    width:100%; border:1px solid #E7CFDA; border-radius:12px; padding:13px;
+    font-size:15px; color:var(--ink); font-family:inherit; background:#fff; outline:none;
+    transition:border-color .15s, box-shadow .15s; appearance:none; -webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237E6572' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center; padding-right:36px;
+  }
+  .field input:focus, .field select:focus{border-color:var(--rose); box-shadow:0 0 0 3px rgba(194,84,126,.14);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .agree{display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:#5A3245; line-height:1.5; margin:2px 0 12px;}
+  .agree input{flex:0 0 18px; width:18px; height:18px; margin:2px 0 0; accent-color:var(--rose);}
+  .agree b{font-weight:800;}
+  .agree .sub{display:block; font-size:11px; color:#A38A96; margin-top:2px; line-height:1.55;}
+  .form-err{font-size:12.5px; color:#D9485F; font-weight:700; margin:0 0 10px;}
+  .result{background:#fff; border:1.5px solid var(--rose); border-radius:18px; padding:20px 15px; text-align:center;}
+  .result .r-ok{width:46px; height:46px; border-radius:50%; background:var(--rose-soft); display:grid; place-items:center; margin:0 auto 10px; font-size:23px;}
+  .result strong{display:block; font-size:17px; font-weight:900; margin-bottom:5px;}
+  .result p{font-size:12.8px; color:var(--muted); margin:0 0 12px; line-height:1.6;}
+  .result .r-btns{display:grid; gap:8px;}
+  .result .btn{min-height:48px; font-size:14.5px;}
+  .result-preview{text-align:left; font-size:11.5px; color:#5E4653; background:#FBF2F6; border-radius:10px; padding:10px 11px; white-space:pre-wrap; margin-top:12px !important; line-height:1.55;}
+
+  .info-box{background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 15px; margin-top:12px;}
+  .info-box .i-row{display:flex; gap:9px; font-size:12.5px; padding:6px 0; line-height:1.55;}
+  .info-box .i-row + .i-row{border-top:1px dashed var(--line);}
+  .info-box .i-row b{flex:0 0 58px; color:var(--rose-dark); font-weight:800;}
+  .info-box .i-row span{color:#4D3642;}
+
+  footer{background:#5E2140; color:#D9B5C6; font-size:11.5px; line-height:1.7; padding:24px 20px 26px;}
+  footer b{color:#fff; font-weight:800;}
+  footer p{margin:0 0 5px;}
+  footer .f-line{height:1px; background:rgba(255,255,255,.11); margin:11px 0;}
+
+  /* 하단 고정 바 */
+  .bottom-bar{
+    position:fixed; left:50%; bottom:0; transform:translateX(-50%);
+    width:100%; max-width:480px; z-index:80;
+    display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:7px;
+    padding:9px 10px calc(9px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.97); border-top:1px solid var(--line);
+    box-shadow:0 -8px 24px rgba(124,45,79,.10);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .bar-btn{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    min-height:50px; border-radius:12px; font-size:12.5px; font-weight:800; color:#5A3245;
+    background:#FBF1F5; border:1px solid var(--line); letter-spacing:-.2px;
+  }
+  .bar-btn .b-ico{font-size:15px; line-height:1;}
+  .bar-btn.primary{background:linear-gradient(180deg,#E1739D 0%, var(--rose) 60%, #A63C65 100%); border-color:#A63C65; color:#fff; box-shadow:0 6px 16px rgba(194,84,126,.36);}
+  .bar-btn.primary .b-ico{display:none;}
+
+  @media (max-width:340px){ .field-row{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="sample-ribbon">
+    <a href="index.html#samples">← 샘플 목록</a>
+    <span class="tag">샘플 랜딩 · 뷰티·네일</span>
+  </div>
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <span class="blob" aria-hidden="true"></span>
+    <span class="blob b2" aria-hidden="true"></span>
+    <span class="badge"><span class="dot"></span>12월 첫 방문 한정 · 1:1 예약제</span>
+    <h1>12월 첫 방문<br><span class="discount">30%</span> 체험가</h1>
+    <p class="sub">젤네일 · 속눈썹 펌 · 피부관리 · 왁싱<br><b>첫 방문 고객님께</b> 12월 한 달만 이 가격으로 모십니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-cream" id="heroKakao" href="#book">💬 카톡으로 예약하기</a>
+      <a class="btn btn-outline" href="#menu">시술 메뉴표 보기 ↓</a>
+    </div>
+    <div class="hero-info">
+      <span>⏰ 매일 10:00~20:00</span>
+      <span>🚫 일요일 휴무</span>
+      <span>📍 ○○역 2번 출구 도보 3분</span>
+    </div>
+  </section>
+
+  <!-- 메뉴표 -->
+  <section id="menu">
+    <div class="sec-head" style="margin-bottom:16px;">
+      <span class="kicker">12월 첫 방문 메뉴</span>
+      <h2>가격이 투명한<br>시술 메뉴표</h2>
+      <p class="sec-desc">마음에 드는 시술 옆 <b>예약</b> 버튼을 누르면 예약 폼에 자동으로 담깁니다.</p>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-item">
+        <div class="m-body">
+          <div class="m-name">젤네일 기본<span class="hot">인기</span></div>
+          <div class="m-desc">큐티클 케어 + 원컬러 · 약 1시간</div>
+        </div>
+        <div class="m-price"><span class="m-old">35,000원</span><span class="m-now">24,500원</span></div>
+        <button type="button" class="m-pick" data-pick="젤네일 기본 (첫 방문 24,500원)">예약</button>
+      </div>
+      <div class="menu-item">
+        <div class="m-body">
+          <div class="m-name">젤네일 아트</div>
+          <div class="m-desc">원컬러 + 포인트 아트 2손가락 · 약 1시간 20분</div>
+        </div>
+        <div class="m-price"><span class="m-old">45,000원</span><span class="m-now">31,500원</span></div>
+        <button type="button" class="m-pick" data-pick="젤네일 아트 (첫 방문 31,500원)">예약</button>
+      </div>
+      <div class="menu-item">
+        <div class="m-body">
+          <div class="m-name">속눈썹 펌<span class="hot">인기</span></div>
+          <div class="m-desc">클리닉 포함 · 자연스러운 C컬 · 약 1시간</div>
+        </div>
+        <div class="m-price"><span class="m-old">40,000원</span><span class="m-now">28,000원</span></div>
+        <button type="button" class="m-pick" data-pick="속눈썹 펌 (첫 방문 28,000원)">예약</button>
+      </div>
+      <div class="menu-item">
+        <div class="m-body">
+          <div class="m-name">아쿠아 피부관리</div>
+          <div class="m-desc">진정 + 수분 케어 60분</div>
+        </div>
+        <div class="m-price"><span class="m-old">50,000원</span><span class="m-now">35,000원</span></div>
+        <button type="button" class="m-pick" data-pick="아쿠아 피부관리 (첫 방문 35,000원)">예약</button>
+      </div>
+      <div class="menu-item">
+        <div class="m-body">
+          <div class="m-name">얼굴 왁싱</div>
+          <div class="m-desc">눈썹 정리 + 입술 위 · 약 20분</div>
+        </div>
+        <div class="m-price"><span class="m-old">20,000원</span><span class="m-now">14,000원</span></div>
+        <button type="button" class="m-pick" data-pick="얼굴 왁싱 (첫 방문 14,000원)">예약</button>
+      </div>
+    </div>
+    <p class="menu-note">※ 첫 방문 고객 1인 1회 한정 · 현금/카드 동일가 · 추가 연장 시 별도 안내 · 예약금 없음</p>
+  </section>
+
+  <!-- 분위기 포인트 -->
+  <section id="mood">
+    <div class="sec-head">
+      <span class="kicker">분위기 포인트</span>
+      <h2>오시기 전에<br>미리 느껴보세요.</h2>
+      <p class="sec-desc">사진 자리는 실제 매장·시술 사진으로 교체되는 부분입니다.</p>
+    </div>
+    <div class="mood-grid">
+      <div class="mood m1">
+        <span class="m-ico" aria-hidden="true">💅</span>
+        <span class="m-num">POINT 01</span>
+        <span class="m-title">웜톤 젤 컬러</span>
+        <span class="m-sub">겨울 시즌 신상 컬러 12종</span>
+      </div>
+      <div class="mood m2">
+        <span class="m-ico" aria-hidden="true">👁️</span>
+        <span class="m-num">POINT 02</span>
+        <span class="m-title">자연스러운 속눈썹 펌</span>
+        <span class="m-sub">뭉침 없이 또렷하게</span>
+      </div>
+      <div class="mood m3">
+        <span class="m-ico" aria-hidden="true">🛋️</span>
+        <span class="m-num">POINT 03</span>
+        <span class="m-title">1:1 프라이빗 룸</span>
+        <span class="m-sub">예약제라 기다림 0분</span>
+      </div>
+      <div class="mood m4">
+        <span class="m-ico" aria-hidden="true">🧼</span>
+        <span class="m-num">POINT 04</span>
+        <span class="m-title">매일 소독 · 위생</span>
+        <span class="m-sub">도구 개별 소독 후 사용</span>
+      </div>
+    </div>
+    <p class="mood-note">※ 위 카드는 샘플용 컬러 카드이며, 실제 제작 시 매장 사진으로 교체됩니다.</p>
+  </section>
+
+  <!-- 후기 -->
+  <section id="reviews">
+    <div class="sec-head">
+      <span class="kicker">첫 방문 후기</span>
+      <h2>다녀가신 분들의<br>한마디</h2>
+    </div>
+    <div class="review">
+      <div class="r-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="r-who">젤네일 기본 · 20대 손님 (가상 예시)</span></div>
+      <p>“첫 방문 30% 할인받고 젤네일 했어요. 컬러 상담도 꼼꼼하게 해주시고 다음 달도 여기서 받으려고요!”</p>
+      <span class="r-tag">#웜톤젤 #1:1예약</span>
+    </div>
+    <div class="review">
+      <div class="r-top"><span class="stars" aria-hidden="true">★★★★★</span><span class="r-who">속눈썹 펌 · 30대 손님 (가상 예시)</span></div>
+      <p>“기다리지 않고 바로 받아서 좋았어요. 펌이 자연스럽게 나와서 출근할 때 화장 시간이 5분 줄었어요.”</p>
+      <span class="r-tag">#속눈썹펌 #기다림0분</span>
+    </div>
+    <p class="mood-note">※ 후기는 샘플용 가상 예시입니다.</p>
+  </section>
+
+  <!-- 예약 폼 -->
+  <section id="book">
+    <div class="sec-head" style="margin-bottom:16px;">
+      <span class="kicker" style="background:#7C2D4F; color:#fff;">예약 신청</span>
+      <h2>원하는 날짜와 시술을<br>골라주세요.</h2>
+      <p class="sec-desc">신청 후 <b>확정 문자가 가기 전까지</b>는 예약이 확정되지 않습니다. 1일 내 회신드려요.</p>
+    </div>
+
+    <form class="form-card" id="bookForm" novalidate>
+      <div class="field">
+        <label for="b-name">성함 <span class="req">*</span></label>
+        <input type="text" id="b-name" name="name" placeholder="예: 이하나" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="b-phone">연락처 <span class="req">*</span></label>
+        <input type="tel" id="b-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="b-menu">시술 선택 <span class="req">*</span></label>
+        <select id="b-menu" name="menu" required>
+          <option value="" selected disabled>선택해 주세요</option>
+          <option>젤네일 기본 (첫 방문 24,500원)</option>
+          <option>젤네일 아트 (첫 방문 31,500원)</option>
+          <option>속눈썹 펌 (첫 방문 28,000원)</option>
+          <option>아쿠아 피부관리 (첫 방문 35,000원)</option>
+          <option>얼굴 왁싱 (첫 방문 14,000원)</option>
+          <option>상담 후 결정할게요</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="b-date">원하는 날짜 <span class="req">*</span></label>
+          <input type="date" id="b-date" name="date" required>
+        </div>
+        <div class="field">
+          <label for="b-time">원하는 시간 <span class="req">*</span></label>
+          <select id="b-time" name="time" required>
+            <option value="" selected disabled>선택</option>
+            <option>오전 10~12시</option>
+            <option>12~2시</option>
+            <option>2~4시</option>
+            <option>4~6시</option>
+            <option>6~8시</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="agree" for="b-agree">
+        <input type="checkbox" id="b-agree" name="agree" required>
+        <span><b>[필수] 개인정보 수집·이용 동의</b>
+          <span class="sub">수집 항목: 성함·연락처·예약 정보 / 이용 목적: 예약 확정 및 안내 / 보유 기간: 예약 완료 후 3개월</span>
+        </span>
+      </label>
+
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+      <button class="btn btn-rose" type="submit">예약 신청하기</button>
+    </form>
+
+    <div class="result" id="result" hidden role="status" aria-live="polite">
+      <div class="r-ok" aria-hidden="true">✅</div>
+      <strong>예약 신청 내용이 준비됐어요!</strong>
+      <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 확정 가능한 시간을 안내드릴게요.</p>
+      <div class="r-btns">
+        <a class="btn btn-rose" id="smsLink" href="#">문자로 예약 신청 보내기</a>
+        <a class="btn btn-ghost" id="kakaoLink" href="#book">카톡으로 예약 문의하기</a>
+        <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
+      </div>
+      <p class="result-preview" id="resultPreview"></p>
+    </div>
+
+    <div class="info-box">
+      <div class="i-row"><b>영업시간</b><span>매일 10:00 ~ 20:00 (일요일 휴무)</span></div>
+      <div class="i-row"><b>오시는 길</b><span>○○시 ○○구 ○○로 12, 2층 · ○○역 2번 출구 도보 3분</span></div>
+      <div class="i-row"><b>주차</b><span>건물 뒷편 주차장 30분 무료 (예약 시 안내)</span></div>
+      <div class="i-row"><b>전화</b><span data-fill="phone">010-0000-0000</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>릴리 네일 & 래쉬</b> · 대표 ○○○</p>
+    <p>○○시 ○○구 ○○로 12, 2층 · <span data-fill="phone">010-0000-0000</span></p>
+    <div class="f-line"></div>
+    <p>※ 본 페이지는 랜딩 제작 샘플입니다. 상호·가격·위치·후기는 모두 예시이며, 실제 매장 정보로 교체됩니다.</p>
+  </footer>
+</div>
+
+<!-- 하단 고정 바 -->
+<nav class="bottom-bar" aria-label="빠른 예약">
+  <a class="bar-btn" id="barNaver" href="#book"><span class="b-ico" aria-hidden="true">🟢</span>네이버 예약</a>
+  <a class="bar-btn" id="barKakao" href="#book"><span class="b-ico" aria-hidden="true">💬</span>카톡 예약</a>
+  <a class="bar-btn primary" href="#book">예약 신청하기</a>
+</nav>
+
+<script>
+/* ===== [샘플 설정] 실제 제작 시 여기만 바꾸세요 ===== */
+const CONFIG = {
+  phone: '010-8175-7015',
+  kakaoUrl: '',                                  // 카톡 오픈채팅/채널 주소
+  naverUrl: ''                                    // 네이버 예약 주소 (예: 'https://naver.me/xxxx')
+};
+/* =================================================== */
+
+(function () {
+  'use strict';
+
+  var digits = CONFIG.phone.replace(/[^0-9+]/g, '');
+  document.querySelectorAll('[data-fill="phone"]').forEach(function (el) { el.textContent = CONFIG.phone; });
+
+  var barNaver = document.getElementById('barNaver');
+  if (barNaver) {
+    if (CONFIG.naverUrl) { barNaver.href = CONFIG.naverUrl; barNaver.target = '_blank'; barNaver.rel = 'noopener'; }
+    else { barNaver.href = 'tel:' + digits; }
+  }
+  var barKakao = document.getElementById('barKakao');
+  if (barKakao) {
+    if (CONFIG.kakaoUrl) { barKakao.href = CONFIG.kakaoUrl; barKakao.target = '_blank'; barKakao.rel = 'noopener'; }
+    else { barKakao.href = '#book'; }
+  }
+  var heroKakao = document.getElementById('heroKakao');
+  if (heroKakao && CONFIG.kakaoUrl) {
+    heroKakao.href = CONFIG.kakaoUrl; heroKakao.target = '_blank'; heroKakao.rel = 'noopener';
+  }
+
+  // 날짜 최소값 = 오늘
+  var dateInput = document.getElementById('b-date');
+  if (dateInput) {
+    var t = new Date();
+    var yyyy = t.getFullYear();
+    var mm = String(t.getMonth() + 1).padStart(2, '0');
+    var dd = String(t.getDate()).padStart(2, '0');
+    dateInput.min = yyyy + '-' + mm + '-' + dd;
+  }
+
+  // 메뉴 '예약' 버튼 → 폼 select 자동 선택 + 폼으로 이동
+  var menuSelect = document.getElementById('b-menu');
+  document.querySelectorAll('[data-pick]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (menuSelect) menuSelect.value = btn.getAttribute('data-pick');
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (menuSelect) {
+        setTimeout(function () { try { menuSelect.focus({ preventScroll: true }); } catch (e) {} }, 350);
+      }
+    });
+  });
+
+  // 예약 폼
+  var form = document.getElementById('bookForm');
+  var errEl = document.getElementById('formErr');
+  var result = document.getElementById('result');
+  var smsLink = document.getElementById('smsLink');
+  var kakaoLink = document.getElementById('kakaoLink');
+  var copyBtn = document.getElementById('copyBtn');
+  var preview = document.getElementById('resultPreview');
+  var lastMessage = '';
+
+  function showError(msg) { errEl.textContent = msg; errEl.hidden = false; }
+  function clearError() { errEl.textContent = ''; errEl.hidden = true; }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearError();
+
+      var elName = document.getElementById('b-name');
+      var elPhone = document.getElementById('b-phone');
+      var elMenu = document.getElementById('b-menu');
+      var elDate = document.getElementById('b-date');
+      var elTime = document.getElementById('b-time');
+      var elAgree = document.getElementById('b-agree');
+      var name = elName.value.trim();
+      var phone = elPhone.value.trim();
+      var menu = elMenu.value;
+      var date = elDate.value;
+      var time = elTime.value;
+      var agree = elAgree.checked;
+
+      if (name.length < 2) { showError('성함을 입력해 주세요.'); elName.focus(); return; }
+      if (phone.replace(/[^0-9]/g, '').length < 9) { showError('연락처를 정확히 입력해 주세요.'); elPhone.focus(); return; }
+      if (!menu) { showError('시술을 선택해 주세요.'); elMenu.focus(); return; }
+      if (!date) { showError('원하는 날짜를 선택해 주세요.'); elDate.focus(); return; }
+      if (!time) { showError('원하는 시간대를 선택해 주세요.'); elTime.focus(); return; }
+      if (!agree) { showError('개인정보 수집·이용 동의에 체크해 주세요.'); elAgree.focus(); return; }
+
+      lastMessage = [
+        '[예약 신청 · 릴리 네일 & 래쉬]',
+        '성함: ' + name,
+        '연락처: ' + phone,
+        '시술: ' + menu,
+        '원하는 날짜: ' + date,
+        '원하는 시간: ' + time,
+        '(개인정보 수집·이용 동의 완료)'
+      ].join('\n');
+
+      preview.textContent = lastMessage;
+      smsLink.href = 'sms:' + digits + '?body=' + encodeURIComponent(lastMessage);
+
+      if (CONFIG.kakaoUrl) {
+        kakaoLink.href = CONFIG.kakaoUrl; kakaoLink.target = '_blank'; kakaoLink.rel = 'noopener';
+        kakaoLink.textContent = '카톡으로 예약 문의하기';
+      } else {
+        kakaoLink.href = 'tel:' + digits;
+        kakaoLink.textContent = '전화로 바로 예약 (' + CONFIG.phone + ')';
+      }
+
+      form.hidden = true;
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      function done(ok) {
+        copyBtn.textContent = ok ? '복사됐어요 ✓' : '길게 눌러 복사해 주세요';
+        setTimeout(function () { copyBtn.textContent = '내용 복사하기'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastMessage).then(function () { done(true); }).catch(function () { done(fallbackCopy(lastMessage)); });
+      } else { done(fallbackCopy(lastMessage)); }
+    });
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+})();
+</script>
+</body>
+</html>

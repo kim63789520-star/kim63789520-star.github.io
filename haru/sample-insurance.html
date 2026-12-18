@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2545">
+<title>내 보험료 새는 돈 30초 점검 · 무료 보장분석 상담</title>
+<meta name="description" content="매달 내는 보험료, 제대로 쓰고 계신가요? 3가지 고민만 체크하면 무료 보장분석 상담을 신청할 수 있습니다.">
+<!--
+  ============================================================
+  샘플 랜딩 #1 — 보험설계사 / 보장분석 상담
+  ------------------------------------------------------------
+  [수정 가이드]
+  · 연락처·카톡: 아래 <script> CONFIG만 바꾸면 전체 반영.
+  · 사례 금액·이름은 모두 '가상 예시'입니다. 실제 상담 사례로
+    바꿀 때도 "※ 개인 조건에 따라 다름" 문구는 꼭 남겨 주세요.
+  · 보험상품 추천·확정 수익 표현은 넣지 않습니다.
+  ============================================================
+-->
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-2:#133A63;
+    --mint:#12B76A;
+    --mint-dark:#0A7F4B;
+    --mint-soft:#E6F8EF;
+    --gold:#F4B942;
+    --ink:#10203A;
+    --muted:#5D6E85;
+    --line:#E2E8F0;
+    --bg:#F4F7FB;
+    --bar-h:68px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth; scroll-padding-top:60px;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    color:var(--ink); line-height:1.62; background:#E9EEF5;
+    word-break:keep-all; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
+  .wrap{
+    max-width:480px; margin:0 auto; background:#fff; min-height:100vh;
+    box-shadow:0 0 70px rgba(11,37,69,.18); position:relative; overflow:hidden;
+    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
+  }
+  @media (max-width:520px){ body{background:#fff;} .wrap{box-shadow:none;} }
+
+  /* 샘플 상단 띠 */
+  .sample-ribbon{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:#0B2545; color:#B9D2EC; font-size:11.5px; padding:8px 14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .sample-ribbon a{color:#fff; font-weight:700; display:inline-flex; align-items:center; gap:4px;}
+  .sample-ribbon .tag{background:rgba(18,183,106,.22); color:#7EE5B0; font-weight:800; padding:2px 7px; border-radius:999px; font-size:10.5px;}
+
+  /* 히어로 */
+  .hero{
+    position:relative; color:#fff; padding:34px 20px 30px;
+    background:
+      radial-gradient(520px 300px at 95% -10%, rgba(18,183,106,.34), transparent 62%),
+      radial-gradient(400px 220px at 0% 100%, rgba(244,185,66,.16), transparent 60%),
+      linear-gradient(170deg,#0B2545 0%, #103459 58%, #0C2A4D 100%);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:22px 22px; opacity:.6;
+  }
+  .hero > *{position:relative; z-index:1;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
+    color:#D7E8F8; border-radius:999px; padding:5px 11px; margin-bottom:15px;
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:#3BE38F; box-shadow:0 0 8px #3BE38F;}
+  .hero h1{font-size:30px; line-height:1.3; margin:0 0 8px; font-weight:900; letter-spacing:-1px;}
+  .hero h1 .hl{color:#4FE39B;}
+  .hero h1 .hl2{
+    color:var(--gold); border-bottom:4px solid rgba(244,185,66,.45); padding-bottom:1px;
+  }
+  .hero p.sub{font-size:14.5px; color:#BCD2E8; margin:12px 0 20px; line-height:1.65;}
+  .hero p.sub b{color:#fff;}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    min-height:54px; width:100%; border-radius:14px; border:0; cursor:pointer;
+    font-size:16px; font-weight:800; letter-spacing:-.2px; padding:0 16px; text-align:center;
+    transition:transform .08s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn-mint{
+    color:#fff; background:linear-gradient(180deg,#1ED37F 0%, var(--mint) 55%, #0BA05D 100%);
+    box-shadow:0 10px 24px rgba(18,183,106,.36), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .btn-outline{color:#fff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.24);}
+  .btn-ghost{color:var(--ink); background:#F1F5F9; border:1px solid var(--line);}
+  .hero-cta{display:grid; gap:9px;}
+  .hero-points{display:flex; justify-content:space-between; gap:6px; margin-top:18px;}
+  .hero-points span{flex:1; text-align:center; font-size:11px; font-weight:700; color:#CFE1F3; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:8px 2px;}
+  .hero-points span b{display:block; color:#4FE39B; font-size:13px; font-weight:900; margin-bottom:1px;}
+
+  section{padding:40px 20px 6px;}
+  .kicker{display:inline-block; font-size:11.5px; font-weight:800; color:var(--mint-dark); background:var(--mint-soft); padding:5px 10px; border-radius:8px; margin-bottom:10px; letter-spacing:.2px;}
+  .kicker.navy{color:#fff; background:var(--navy);}
+  h2{font-size:23px; line-height:1.32; margin:0 0 8px; font-weight:900; letter-spacing:-.7px;}
+  .sec-desc{font-size:13.5px; color:var(--muted); margin:0; line-height:1.65;}
+
+  /* 고민 체크 */
+  #check{background:var(--bg); margin-top:6px; padding-top:38px; padding-bottom:14px;}
+  .check-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:8px 6px; box-shadow:0 8px 22px rgba(11,37,69,.06);}
+  .chk-item{
+    display:flex; align-items:flex-start; gap:10px; padding:13px 12px; border-radius:12px;
+    cursor:pointer; transition:background .15s; position:relative;
+  }
+  .chk-item + .chk-item{border-top:1px dashed #E3E9F1;}
+  .chk-item input{position:absolute; opacity:0; width:1px; height:1px;}
+  .chk-box{
+    flex:0 0 24px; width:24px; height:24px; border-radius:8px; border:2px solid #C9D5E3;
+    display:grid; place-items:center; margin-top:1px; transition:all .15s; background:#fff;
+  }
+  .chk-box svg{width:14px; height:14px; opacity:0; transform:scale(.5); transition:all .15s;}
+  .chk-item input:checked + .chk-box{background:var(--mint); border-color:var(--mint);}
+  .chk-item input:checked + .chk-box svg{opacity:1; transform:scale(1);}
+  .chk-item input:checked ~ .chk-text{font-weight:800; color:var(--navy);}
+  .chk-item input:focus-visible + .chk-box{box-shadow:0 0 0 3px rgba(18,183,106,.25);}
+  .chk-text{font-size:14px; line-height:1.5; color:#2C3E55; padding-top:1px;}
+  .check-result{
+    margin-top:12px; text-align:center; font-size:13.5px; font-weight:800; color:#34506E;
+    background:#EEF4FA; border-radius:12px; padding:12px 10px; transition:all .2s;
+  }
+  .check-result.hit{background:var(--mint-soft); color:var(--mint-dark); box-shadow:inset 0 0 0 1.5px rgba(18,183,106,.35);}
+  .check-result .num{font-size:16px; font-weight:900;}
+
+  /* 절감 사례 */
+  .case-list{display:grid; gap:10px;}
+  .case{
+    display:flex; align-items:center; gap:13px; background:#fff;
+    border:1px solid var(--line); border-radius:16px; padding:14px 14px;
+    box-shadow:0 4px 14px rgba(11,37,69,.04);
+  }
+  .case .c-ico{
+    flex:0 0 46px; width:46px; height:46px; border-radius:14px; background:var(--mint-soft);
+    display:grid; place-items:center; font-size:15px; font-weight:900; color:var(--mint-dark); line-height:1.1; text-align:center;
+  }
+  .case .c-ico small{display:block; font-size:9px; font-weight:800; color:#5C8F75;}
+  .case .c-main{flex:1; min-width:0;}
+  .case .c-who{font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:1px;}
+  .case .c-price{font-size:14.5px; font-weight:900; letter-spacing:-.3px; color:var(--navy);}
+  .case .c-price .from{color:#93A3B7; text-decoration:line-through; font-weight:700; margin-right:4px; font-size:12.5px;}
+  .case .c-price .to{color:var(--mint-dark);}
+  .case .c-save{flex:0 0 auto; font-size:11px; font-weight:800; color:#fff; background:var(--navy); border-radius:7px; padding:4px 8px; white-space:nowrap;}
+  .disclaimer{font-size:11px; color:#8A9AAE; line-height:1.6; margin:10px 0 0;}
+
+  /* 점검 항목 */
+  .points-list{display:grid; gap:8px;}
+  .pt{display:flex; gap:11px; align-items:flex-start; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:#fff;}
+  .pt .n{flex:0 0 26px; width:26px; height:26px; border-radius:9px; background:var(--navy); color:#fff; font-size:12px; font-weight:900; display:grid; place-items:center; margin-top:1px;}
+  .pt h3{font-size:14.5px; margin:0 0 2px; font-weight:800;}
+  .pt p{font-size:12.5px; color:var(--muted); margin:0; line-height:1.55;}
+
+  /* 진행 순서 */
+  .flow{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .flow .f{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px; text-align:center;}
+  .flow .f .step-n{font-size:10.5px; font-weight:800; color:var(--mint-dark); background:var(--mint-soft); border-radius:999px; padding:2px 8px; display:inline-block; margin-bottom:7px;}
+  .flow .f b{display:block; font-size:13px; font-weight:900; margin-bottom:3px; letter-spacing:-.3px;}
+  .flow .f span{font-size:11px; color:var(--muted); line-height:1.45; display:block;}
+
+  /* 신청 폼 */
+  #form{background:linear-gradient(180deg,#F4F7FB 0%, #EDF3F9 100%); margin-top:36px; padding-top:38px; padding-bottom:20px;}
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 16px; box-shadow:0 10px 26px rgba(11,37,69,.08);}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:12.5px; font-weight:800; color:#2B3F58; margin-bottom:5px;}
+  .field .req{color:#E5484D;}
+  .field input[type=text], .field input[type=tel], .field select{
+    width:100%; border:1px solid #D3DDE9; border-radius:12px; padding:13px;
+    font-size:15px; color:var(--ink); font-family:inherit; background:#fff; outline:none;
+    transition:border-color .15s, box-shadow .15s; appearance:none; -webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235D6E85' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 13px center; padding-right:36px;
+  }
+  .field input:focus, .field select:focus{border-color:var(--mint); box-shadow:0 0 0 3px rgba(18,183,106,.14);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .agree{display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:#3E5067; line-height:1.5; margin:2px 0 12px;}
+  .agree input{flex:0 0 18px; width:18px; height:18px; margin:2px 0 0; accent-color:var(--mint);}
+  .agree b{color:#22364D; font-weight:800;}
+  .agree .sub{display:block; font-size:11px; color:#8697AB; margin-top:2px; line-height:1.55;}
+  .agree .more{color:var(--mint-dark); font-weight:800; text-decoration:underline; text-underline-offset:2px;}
+  .form-err{font-size:12.5px; color:#E5484D; font-weight:700; margin:0 0 10px;}
+  .result{background:#fff; border:1.5px solid var(--mint); border-radius:18px; padding:20px 15px; text-align:center;}
+  .result .r-ok{width:46px; height:46px; border-radius:50%; background:var(--mint-soft); display:grid; place-items:center; margin:0 auto 10px; font-size:23px;}
+  .result strong{display:block; font-size:17px; font-weight:900; margin-bottom:5px;}
+  .result p{font-size:12.8px; color:var(--muted); margin:0 0 12px; line-height:1.6;}
+  .result .r-btns{display:grid; gap:8px;}
+  .result .btn{min-height:48px; font-size:14.5px;}
+  .result-preview{text-align:left; font-size:11.5px; color:#4A5B6E; background:#F4F7FA; border-radius:10px; padding:10px 11px; white-space:pre-wrap; margin-top:12px !important; line-height:1.55;}
+
+  footer{background:#0B2545; color:#8EA5BD; font-size:11.5px; line-height:1.7; padding:24px 20px 26px;}
+  footer b{color:#fff; font-weight:800;}
+  footer p{margin:0 0 5px;}
+  footer .f-line{height:1px; background:rgba(255,255,255,.1); margin:11px 0;}
+
+  /* 하단 고정 바 */
+  .bottom-bar{
+    position:fixed; left:50%; bottom:0; transform:translateX(-50%);
+    width:100%; max-width:480px; z-index:80;
+    display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:7px;
+    padding:9px 10px calc(9px + env(safe-area-inset-bottom, 0px));
+    background:rgba(255,255,255,.97); border-top:1px solid var(--line);
+    box-shadow:0 -8px 24px rgba(11,37,69,.10);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .bar-btn{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    min-height:50px; border-radius:12px; font-size:12.5px; font-weight:800; color:#2B3F58;
+    background:#F4F7FB; border:1px solid var(--line); letter-spacing:-.2px;
+  }
+  .bar-btn .b-ico{font-size:15px; line-height:1;}
+  .bar-btn.primary{background:linear-gradient(180deg,#1ED37F 0%, var(--mint) 60%, #0BA05D 100%); border-color:#0BA05D; color:#fff; box-shadow:0 6px 16px rgba(18,183,106,.34);}
+  .bar-btn.primary .b-ico{display:none;}
+
+  @media (max-width:340px){ .field-row{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 샘플 상단 띠 -->
+  <div class="sample-ribbon">
+    <a href="index.html#samples">← 샘플 목록</a>
+    <span class="tag">샘플 랜딩 · 보험설계사</span>
+  </div>
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <span class="badge"><span class="dot"></span>보험설계사 1:1 무료 상담 · 상담비 0원</span>
+    <h1>내 보험료,<br><span class="hl">새는 돈</span> <span class="hl2">30초 점검</span></h1>
+    <p class="sub">매달 내는 보험료, 제대로 쓰고 계신가요?<br>아래 <b>3가지 고민</b> 중 하나라도 해당되면<br>무료 보장분석부터 받아보세요.</p>
+    <div class="hero-cta">
+      <a class="btn btn-mint" href="#form">무료 점검 신청하기</a>
+      <a class="btn btn-outline" href="#check">30초 고민 체크 먼저 해보기 ↓</a>
+    </div>
+    <div class="hero-points">
+      <span><b>0원</b>상담 비용</span>
+      <span><b>30초</b>간편 점검</span>
+      <span><b>1:1</b>전담 상담</span>
+    </div>
+  </section>
+
+  <!-- 고민 체크박스 -->
+  <section id="check">
+    <div class="sec-head" style="margin-bottom:16px;">
+      <span class="kicker">30초 자가 점검</span>
+      <h2>혹시, 이런 고민<br>있으신가요?</h2>
+      <p class="sec-desc">해당하는 항목을 눌러보세요. 몇 개인지 바로 세어 드립니다.</p>
+    </div>
+
+    <div class="check-card">
+      <label class="chk-item">
+        <input type="checkbox" class="chk" data-chk>
+        <span class="chk-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </span>
+        <span class="chk-text">병원에 갔는데 보험금을 한 번도 못 받았다</span>
+      </label>
+      <label class="chk-item">
+        <input type="checkbox" class="chk" data-chk>
+        <span class="chk-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </span>
+        <span class="chk-text">월 보험료가 20만 원이 넘는다</span>
+      </label>
+      <label class="chk-item">
+        <input type="checkbox" class="chk" data-chk>
+        <span class="chk-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </span>
+        <span class="chk-text">갱신할 때마다 보험료가 올라서 걱정이다</span>
+      </label>
+    </div>
+
+    <div class="check-result" id="checkResult">
+      아직 체크한 항목이 없어요 · <span class="num">0개</span> / 3개
+    </div>
+    <p class="disclaimer">※ 본 점검은 상담 전 간단한 자가 확인용이며, 보험금 수령이나 절감을 보장하지 않습니다.</p>
+  </section>
+
+  <!-- 절감 사례 (가상 예시) -->
+  <section id="cases">
+    <div class="sec-head">
+      <span class="kicker">보장 리모델링 사례</span>
+      <h2>이렇게 바뀐<br>분들이 있어요.</h2>
+      <p class="sec-desc">불필요한 중복 담보는 덜고, 꼭 필요한 보장은 남긴 결과입니다.</p>
+    </div>
+    <div class="case-list">
+      <div class="case">
+        <div class="c-ico">A<small>40대</small></div>
+        <div class="c-main">
+          <div class="c-who">직장인 A씨 · 가상 사례</div>
+          <div class="c-price"><span class="from">월 27만 원</span><span class="to">월 18만 원</span></div>
+        </div>
+        <span class="c-save">월 9만 원 절감</span>
+      </div>
+      <div class="case">
+        <div class="c-ico">B<small>30대</small></div>
+        <div class="c-main">
+          <div class="c-who">주부 B씨 · 가상 사례</div>
+          <div class="c-price"><span class="from">월 14만 원</span><span class="to">월 9만 원</span></div>
+        </div>
+        <span class="c-save">월 5만 원 절감</span>
+      </div>
+      <div class="case">
+        <div class="c-ico">C<small>50대</small></div>
+        <div class="c-main">
+          <div class="c-who">자영업자 C씨 · 가상 사례</div>
+          <div class="c-price"><span class="from">월 32만 원</span><span class="to">월 24만 원</span></div>
+        </div>
+        <span class="c-save">월 8만 원 절감</span>
+      </div>
+    </div>
+    <p class="disclaimer">※ 위 사례는 이해를 돕기 위한 가상 예시입니다. 실제 보험료와 보장 내용은 나이·건강 상태·기존 계약에 따라 달라지며, 해지·리모델링 시 보장이 줄어들거나 해지환급금이 없을 수 있습니다.</p>
+  </section>
+
+  <!-- 점검 항목 -->
+  <section id="what">
+    <div class="sec-head">
+      <span class="kicker navy">무료 점검 항목</span>
+      <h2>이런 것까지<br>같이 봐드려요.</h2>
+    </div>
+    <div class="points-list">
+      <div class="pt"><div class="n">1</div><div><h3>중복 보장 찾기</h3><p>여러 보험에 겹쳐 든 실손·수술비·진단비 담보를 한눈에 정리해 드립니다.</p></div></div>
+      <div class="pt"><div class="n">2</div><div><h3>갱신 보험료 미리보기</h3><p>갱신형·비갱신형 구분과 앞으로의 보험료 흐름을 표로 보여드립니다.</p></div></div>
+      <div class="pt"><div class="n">3</div><div><h3>면책·감액 기간 확인</h3><p>“청구했는데 못 받았다”의 흔한 이유부터 점검해 드립니다.</p></div></div>
+      <div class="pt"><div class="n">4</div><div><h3>실손 청구 누락 점검</h3><p>병원비 영수증만 있으면 청구 가능한 내역이 있는지 확인해 드립니다.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 진행 순서 -->
+  <section id="process">
+    <div class="sec-head">
+      <span class="kicker">진행 순서</span>
+      <h2>신청 후 3단계면 끝.</h2>
+    </div>
+    <div class="flow">
+      <div class="f"><span class="step-n">STEP 1</span><b>신청</b><span>이름·연락처만<br>남겨주세요</span></div>
+      <div class="f"><span class="step-n">STEP 2</span><b>점검표</b><span>30초 점검표를<br>보내드려요</span></div>
+      <div class="f"><span class="step-n">STEP 3</span><b>1:1 상담</b><span>편한 시간에<br>전화·카톡 상담</span></div>
+    </div>
+  </section>
+
+  <!-- 신청 폼 -->
+  <section id="form">
+    <div class="sec-head" style="margin-bottom:16px;">
+      <span class="kicker" style="background:#0B2545; color:#fff;">무료 보장분석 신청</span>
+      <h2>1분이면<br>신청 끝납니다.</h2>
+      <p class="sec-desc">아래 정보를 남겨주시면 <b>영업일 기준 1일 내</b> 연락드립니다.</p>
+    </div>
+
+    <form class="form-card" id="consultForm" novalidate>
+      <div class="field">
+        <label for="i-name">성함 <span class="req">*</span></label>
+        <input type="text" id="i-name" name="name" placeholder="예: 김철수" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="i-phone">연락처 <span class="req">*</span></label>
+        <input type="tel" id="i-phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="i-age">연령대 <span class="req">*</span></label>
+          <select id="i-age" name="age" required>
+            <option value="" selected disabled>선택</option>
+            <option>20대</option><option>30대</option><option>40대</option>
+            <option>50대</option><option>60대 이상</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="i-time">상담 가능 시간</label>
+          <select id="i-time" name="time">
+            <option>평일 오전</option>
+            <option>평일 오후</option>
+            <option>평일 저녁</option>
+            <option>주말</option>
+            <option>아무 때나</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-interest">가장 궁금한 것 <span class="req">*</span></label>
+        <select id="i-interest" name="interest" required>
+          <option value="" selected disabled>선택해 주세요</option>
+          <option>내 보험료가 적정한지 점검</option>
+          <option>중복 보장 정리 / 보험료 절감</option>
+          <option>실손·수술비 청구 방법</option>
+          <option>갱신 보험료 걱정</option>
+          <option>처음 보험 들기 / 정리</option>
+        </select>
+      </div>
+
+      <label class="agree" for="i-agree">
+        <input type="checkbox" id="i-agree" name="agree" required>
+        <span><b>[필수] 개인정보 수집·이용 동의</b>
+          <span class="sub">수집 항목: 성함·연락처·연령대 / 이용 목적: 보장분석 상담 및 연락 / 보유 기간: 상담 완료 후 3개월</span>
+          <span class="sub">동의를 거부하실 수 있으며, 거부 시 상담 신청이 어렵습니다.</span>
+        </span>
+      </label>
+
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+      <button class="btn btn-mint" type="submit">무료 점검 신청하기</button>
+    </form>
+
+    <div class="result" id="result" hidden role="status" aria-live="polite">
+      <div class="r-ok" aria-hidden="true">✅</div>
+      <strong>신청 내용이 준비됐어요!</strong>
+      <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 확인 후 연락드릴게요.</p>
+      <div class="r-btns">
+        <a class="btn btn-mint" id="smsLink" href="#">문자로 신청 보내기</a>
+        <a class="btn btn-ghost" id="kakaoLink" href="#form">카톡으로 문의하기</a>
+        <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
+      </div>
+      <p class="result-preview" id="resultPreview"></p>
+    </div>
+
+    <p style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:14px;">
+      전화 상담 <b data-fill="phone" style="color:var(--navy);">010-0000-0000</b>
+    </p>
+  </section>
+
+  <footer>
+    <p><b>○○보험 ○○지점 · 김○○ 설계사</b></p>
+    <p>문의 <span data-fill="phone">010-0000-0000</span></p>
+    <div class="f-line"></div>
+    <p>※ 본 페이지는 랜딩 제작 샘플입니다. 특정 보험상품의 모집·권유를 위한 페이지가 아니며, 사례·이름·금액은 모두 가상 예시입니다.</p>
+    <p>보험계약 체결 전 약관 및 상품설명서를 반드시 확인하시기 바랍니다.</p>
+  </footer>
+</div>
+
+<!-- 하단 고정 상담 바 -->
+<nav class="bottom-bar" aria-label="빠른 상담">
+  <a class="bar-btn" id="barCall" href="tel:010-0000-0000"><span class="b-ico" aria-hidden="true">📞</span>전화 상담</a>
+  <a class="bar-btn" id="barKakao" href="#form"><span class="b-ico" aria-hidden="true">💬</span>카톡 상담</a>
+  <a class="bar-btn primary" href="#form">무료 점검 신청</a>
+</nav>
+
+<script>
+/* ===== [샘플 설정] 실제 제작 시 여기만 바꾸세요 ===== */
+const CONFIG = {
+  phone: '010-8175-7015',   // 실제 연락처
+  kakaoUrl: ''               // 카카오톡 오픈채팅 주소 (없으면 신청 폼으로 이동)
+};
+/* =================================================== */
+
+(function () {
+  'use strict';
+
+  // CONFIG 반영
+  var digits = CONFIG.phone.replace(/[^0-9+]/g, '');
+  document.querySelectorAll('[data-fill="phone"]').forEach(function (el) { el.textContent = CONFIG.phone; });
+  var barCall = document.getElementById('barCall');
+  if (barCall) barCall.href = 'tel:' + digits;
+  var barKakao = document.getElementById('barKakao');
+  if (barKakao) {
+    if (CONFIG.kakaoUrl) { barKakao.href = CONFIG.kakaoUrl; barKakao.target = '_blank'; barKakao.rel = 'noopener'; }
+    else { barKakao.href = '#form'; }
+  }
+
+  // 1) 고민 체크박스 카운트
+  var checks = Array.prototype.slice.call(document.querySelectorAll('[data-chk]'));
+  var checkResult = document.getElementById('checkResult');
+  var msgs = {
+    0: '아직 체크한 항목이 없어요',
+    1: '1개 해당 · 가볍게 점검해 보실 만해요',
+    2: '2개 해당 · 무료 점검을 추천드려요',
+    3: '3개 모두 해당 · 꼭 한 번 점검받아 보세요'
+  };
+
+  function updateCount() {
+    var n = checks.filter(function (c) { return c.checked; }).length;
+    checkResult.innerHTML = msgs[n] + ' · <span class="num">' + n + '개</span> / 3개';
+    checkResult.classList.toggle('hit', n > 0);
+    if (n === 3) {
+      // 3개 모두 해당 시 신청 폼으로 자연스럽게 안내 (스크롤은 하지 않음)
+      checkResult.setAttribute('data-strong', '1');
+    } else {
+      checkResult.removeAttribute('data-strong');
+    }
+  }
+  checks.forEach(function (c) { c.addEventListener('change', updateCount); });
+  updateCount();
+
+  // 2) 신청 폼
+  var form = document.getElementById('consultForm');
+  var errEl = document.getElementById('formErr');
+  var result = document.getElementById('result');
+  var smsLink = document.getElementById('smsLink');
+  var kakaoLink = document.getElementById('kakaoLink');
+  var copyBtn = document.getElementById('copyBtn');
+  var preview = document.getElementById('resultPreview');
+  var lastMessage = '';
+
+  function showError(msg) { errEl.textContent = msg; errEl.hidden = false; }
+  function clearError() { errEl.textContent = ''; errEl.hidden = true; }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearError();
+
+      var elName = document.getElementById('i-name');
+      var elPhone = document.getElementById('i-phone');
+      var elAge = document.getElementById('i-age');
+      var elTime = document.getElementById('i-time');
+      var elInterest = document.getElementById('i-interest');
+      var elAgree = document.getElementById('i-agree');
+      var name = elName.value.trim();
+      var phone = elPhone.value.trim();
+      var age = elAge.value;
+      var time = elTime.value;
+      var interest = elInterest.value;
+      var agree = elAgree.checked;
+
+      if (name.length < 2) { showError('성함을 입력해 주세요.'); elName.focus(); return; }
+      if (phone.replace(/[^0-9]/g, '').length < 9) { showError('연락처를 정확히 입력해 주세요.'); elPhone.focus(); return; }
+      if (!age) { showError('연령대를 선택해 주세요.'); elAge.focus(); return; }
+      if (!interest) { showError('가장 궁금한 것을 선택해 주세요.'); elInterest.focus(); return; }
+      if (!agree) { showError('개인정보 수집·이용 동의에 체크해 주세요.'); elAgree.focus(); return; }
+
+      lastMessage = [
+        '[무료 보장분석 신청]',
+        '성함: ' + name,
+        '연락처: ' + phone,
+        '연령대: ' + age,
+        '상담 가능 시간: ' + time,
+        '궁금한 점: ' + interest,
+        '(개인정보 수집·이용 동의 완료)'
+      ].join('\n');
+
+      preview.textContent = lastMessage;
+      smsLink.href = 'sms:' + digits + '?body=' + encodeURIComponent(lastMessage);
+
+      if (CONFIG.kakaoUrl) {
+        kakaoLink.href = CONFIG.kakaoUrl; kakaoLink.target = '_blank'; kakaoLink.rel = 'noopener';
+        kakaoLink.textContent = '카톡으로 문의하기';
+      } else {
+        kakaoLink.href = 'tel:' + digits;
+        kakaoLink.textContent = '전화로 바로 상담 (' + CONFIG.phone + ')';
+      }
+
+      form.hidden = true;
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      function done(ok) {
+        copyBtn.textContent = ok ? '복사됐어요 ✓' : '길게 눌러 복사해 주세요';
+        setTimeout(function () { copyBtn.textContent = '내용 복사하기'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastMessage).then(function () { done(true); }).catch(function () { done(fallbackCopy(lastMessage)); });
+      } else { done(fallbackCopy(lastMessage)); }
+    });
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+})();
+</script>
+</body>
+</html>
