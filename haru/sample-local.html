@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D3B66">
+<meta name="theme-color" content="#FFFFFF">
 <title>추가요금 없는 정찰제 견적 · 에어컨 청소 · 입주청소 | 깨끗한하루 홈케어</title>
 <meta name="description" content="에어컨 분해세척·입주청소 정찰제 견적. 3단계 간편 견적 계산기로 30초 만에 예상 금액을 확인하고 바로 전화·문자로 문의하세요.">
 <!--
@@ -17,228 +17,246 @@
   · 상호·단가·후기는 예시입니다.
   ============================================================
 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root{
-    --blue:#0D3B66;
-    --blue-2:#1E79B0;
-    --sky:#38BDF8;
-    --sky-soft:#E6F4FB;
-    --yellow:#FFD23F;
-    --yellow-dark:#B8860B;
-    --ink:#15263A;
-    --muted:#5B6E83;
-    --line:#DCE7F0;
-    --bg:#F2F8FC;
-    --bar-h:68px;
+    --emerald:#059669;
+    --emerald-2:#10B981;
+    --emerald-dark:#047857;
+    --emerald-deep:#065F46;
+    --emerald-soft:#E7F6F0;
+    --ink:#0F1B16;
+    --ink-2:#33453C;
+    --muted:#64746C;
+    --line:#E3EBE6;
+    --bg:#F3F7F5;
+    --white:#fff;
+    --shadow:0 4px 20px rgba(0,0,0,.06);
+    --shadow-lg:0 18px 40px rgba(15,27,22,.10);
+    --bar-h:96px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth; scroll-padding-top:60px;}
+  html{scroll-behavior:smooth; scroll-padding-top:70px;}
   body{
     margin:0;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
-    color:var(--ink); line-height:1.62; background:#E6EEF5;
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    color:var(--ink); line-height:1.62; background:#E9F0EC;
+    letter-spacing:-0.02em;
     word-break:keep-all; -webkit-font-smoothing:antialiased;
   }
   a{color:inherit; text-decoration:none;}
-  button{font-family:inherit;}
+  button{font-family:inherit; letter-spacing:inherit;}
+  img{max-width:100%; display:block;}
   .wrap{
     max-width:480px; margin:0 auto; background:#fff; min-height:100vh;
-    box-shadow:0 0 70px rgba(13,59,102,.18); position:relative; overflow:hidden;
-    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
+    box-shadow:0 0 80px rgba(15,27,22,.12); position:relative; overflow-x:clip;
+    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 12px);
   }
-  @media (max-width:520px){ body{background:#fff;} .wrap{box-shadow:none;} }
+  @media (max-width:520px){ body{background:#fff;} .wrap{box-shadow:none; width:100%;} }
 
   .sample-ribbon{
     display:flex; align-items:center; justify-content:space-between; gap:8px;
-    background:#0D3B66; color:#B9D6EC; font-size:11.5px; padding:8px 14px;
+    background:#fff; color:var(--muted); font-size:12px; padding:12px 20px;
+    border-bottom:1px solid var(--line);
   }
-  .sample-ribbon a{color:#fff; font-weight:700;}
-  .sample-ribbon .tag{background:rgba(255,210,63,.2); color:#FFE28A; font-weight:800; padding:2px 7px; border-radius:999px; font-size:10.5px;}
+  .sample-ribbon a{color:var(--emerald-dark); font-weight:700;}
+  .sample-ribbon .tag{background:var(--emerald-soft); color:var(--emerald-dark); font-weight:700; padding:4px 9px; border-radius:999px; font-size:11px;}
 
   /* 히어로 */
   .hero{
-    position:relative; color:#fff; padding:34px 20px 30px;
+    position:relative; color:var(--ink); padding:30px 20px 34px; overflow:hidden;
     background:
-      radial-gradient(520px 280px at 100% -10%, rgba(56,189,248,.4), transparent 62%),
-      radial-gradient(380px 220px at 0% 105%, rgba(255,210,63,.2), transparent 62%),
-      linear-gradient(160deg,#0A2E52 0%, #0D3B66 52%, #145085 100%);
+      radial-gradient(420px 280px at 100% -4%, rgba(16,185,129,.16), transparent 70%),
+      radial-gradient(320px 240px at -8% 44%, rgba(5,150,105,.07), transparent 70%),
+      #FFFFFF;
   }
   .badge{
-    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800;
-    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
-    color:#D5EAF8; border-radius:999px; padding:5px 11px; margin-bottom:15px;
+    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700;
+    background:var(--emerald-soft); color:var(--emerald-dark);
+    border-radius:999px; padding:6px 12px; margin-bottom:16px;
   }
-  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--yellow); box-shadow:0 0 8px var(--yellow);}
-  .hero h1{font-size:30px; line-height:1.3; margin:0 0 10px; font-weight:900; letter-spacing:-1px;}
-  .hero h1 .hl{color:var(--yellow);}
-  .hero p.sub{font-size:14.5px; color:#BFD8EB; margin:12px 0 20px; line-height:1.65;}
-  .hero p.sub b{color:#fff;}
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--emerald-2); box-shadow:0 0 0 3px rgba(16,185,129,.18);}
+  .hero h1{font-size:33px; line-height:1.22; margin:0 0 10px; font-weight:800; letter-spacing:-.045em; color:var(--ink);}
+  .hero h1 .hl{color:var(--emerald);}
+  .hero p.sub{font-size:15px; color:#4A5C53; margin:12px 0 22px; line-height:1.68;}
+  .hero p.sub b{color:var(--ink); font-weight:700;}
   .btn{
     display:flex; align-items:center; justify-content:center; gap:7px;
-    min-height:54px; width:100%; border-radius:14px; border:0; cursor:pointer;
-    font-size:16px; font-weight:800; letter-spacing:-.2px; padding:0 16px; text-align:center;
-    transition:transform .08s ease;
+    min-height:56px; width:100%; border-radius:16px; border:0; cursor:pointer;
+    font-size:16px; font-weight:700; letter-spacing:-.02em; padding:0 18px; text-align:center;
+    transition:transform .1s ease;
   }
   .btn:active{transform:scale(.985);}
-  .btn-yellow{
-    color:#1D2A12; background:linear-gradient(180deg,#FFE270 0%, var(--yellow) 55%, #E8BC2A 100%);
-    box-shadow:0 10px 24px rgba(255,210,63,.3), inset 0 1px 0 rgba(255,255,255,.55);
+  .btn-primary{
+    color:#fff; background:linear-gradient(135deg,#12B886 0%, var(--emerald) 55%, var(--emerald-dark) 100%);
+    box-shadow:0 10px 22px rgba(5,150,105,.28), inset 0 1px 0 rgba(255,255,255,.22);
   }
-  .btn-outline{color:#fff; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.24);}
-  .btn-blue{color:#fff; background:linear-gradient(180deg,#2A93CC 0%, var(--blue-2) 55%, #17689B 100%); box-shadow:0 10px 24px rgba(30,121,176,.34);}
-  .btn-ghost{color:var(--ink); background:#F1F6FA; border:1px solid var(--line);}
-  .hero-cta{display:grid; gap:9px;}
-  .hero-points{display:flex; gap:7px; margin-top:18px;}
-  .hero-points span{flex:1; text-align:center; font-size:11px; font-weight:700; color:#D5EAF8; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:8px 2px;}
-  .hero-points span b{display:block; color:var(--yellow); font-size:13px; font-weight:900; margin-bottom:1px;}
+  .btn-soft{color:var(--ink); background:#fff; border:1.5px solid var(--line); box-shadow:var(--shadow);}
+  .btn-ghost{color:var(--ink-2); background:#F1F6F3; border:1px solid var(--line);}
+  .hero-cta{display:grid; gap:10px;}
+  .hero-points{display:flex; gap:8px; margin-top:16px;}
+  .hero-points span{flex:1; text-align:center; font-size:11px; font-weight:700; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 2px; box-shadow:var(--shadow);}
+  .hero-points span b{display:block; color:var(--emerald); font-size:15px; font-weight:800; margin-bottom:1px; letter-spacing:-.03em;}
 
-  section{padding:40px 20px 6px;}
-  .kicker{display:inline-block; font-size:11.5px; font-weight:800; color:#145A8E; background:var(--sky-soft); padding:5px 10px; border-radius:8px; margin-bottom:10px; letter-spacing:.2px;}
-  .kicker.yellow{color:#6B4E00; background:#FFF6D6;}
-  .kicker.navy{color:#fff; background:var(--blue);}
-  h2{font-size:23px; line-height:1.32; margin:0 0 8px; font-weight:900; letter-spacing:-.7px;}
-  .sec-desc{font-size:13.5px; color:var(--muted); margin:0; line-height:1.65;}
+  .hero-visual{
+    margin:18px 0 0; border-radius:24px; overflow:hidden;
+    border:1px solid #E0ECE5; background:#F2F8F4;
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-visual img{width:100%; aspect-ratio:5/4; object-fit:cover; object-position:center 46%;}
+
+  section{padding:48px 20px 24px;}
+  .kicker{display:inline-block; font-size:12px; font-weight:700; color:var(--emerald-dark); background:var(--emerald-soft); padding:5px 11px; border-radius:999px; margin-bottom:12px; letter-spacing:-.01em;}
+  .kicker.dark{color:#fff; background:var(--emerald-deep);}
+  h2{font-size:26px; line-height:1.3; margin:0 0 10px; font-weight:800; letter-spacing:-.045em; color:var(--ink);}
+  .sec-desc{font-size:14.5px; color:var(--muted); margin:0; line-height:1.68;}
+  .sec-desc b{color:var(--ink); font-weight:700;}
 
   /* 3단계 계산기 */
-  #calc{background:linear-gradient(180deg,#F2F8FC 0%, #EAF4FB 100%); margin-top:6px; padding-top:38px; padding-bottom:20px;}
+  #calc{background:var(--bg); margin-top:6px; padding-top:46px; padding-bottom:30px;}
   .calc-steps{display:flex; align-items:center; gap:4px; margin-bottom:16px;}
-  .cs{display:flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:#8196AA; flex:0 0 auto;}
-  .cs .n{width:20px; height:20px; border-radius:50%; background:#DCE8F2; color:#5B7591; display:grid; place-items:center; font-size:10.5px; font-weight:900;}
-  .cs.on{color:var(--blue);} .cs.on .n{background:var(--blue); color:#fff;}
-  .cs-line{flex:1; height:1px; background:#D3E1EC;}
-  .calc-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px 14px 16px; box-shadow:0 10px 26px rgba(13,59,102,.08);}
-  .calc-block{margin-bottom:16px;}
+  .cs{display:flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#8CA097; flex:0 0 auto;}
+  .cs .n{width:20px; height:20px; border-radius:50%; background:#DFEAE4; color:#68857A; display:grid; place-items:center; font-size:10.5px; font-weight:800;}
+  .cs.on{color:var(--emerald-dark);} .cs.on .n{background:var(--emerald); color:#fff;}
+  .cs-line{flex:1; height:1px; background:#D5E4DC;}
+  .calc-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:18px 16px; box-shadow:var(--shadow);}
+  .calc-block{margin-bottom:18px;}
   .calc-block:last-child{margin-bottom:0;}
-  .cb-title{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:900; color:var(--blue); margin:0 0 9px; letter-spacing:-.2px;}
-  .cb-title .step-dot{width:20px; height:20px; border-radius:50%; background:var(--blue); color:#fff; font-size:10.5px; display:grid; place-items:center; font-weight:900; flex:0 0 20px;}
+  .cb-title{display:flex; align-items:center; gap:7px; font-size:14px; font-weight:800; color:var(--ink); margin:0 0 10px; letter-spacing:-.02em;}
+  .cb-title .step-dot{width:22px; height:22px; border-radius:50%; background:var(--emerald); color:#fff; font-size:11px; display:grid; place-items:center; font-weight:800; flex:0 0 22px;}
   .svc-list{display:grid; gap:7px;}
   .svc{
-    display:flex; align-items:center; gap:10px; padding:11px 12px; border:1.5px solid var(--line);
-    border-radius:13px; cursor:pointer; transition:all .15s; position:relative; background:#fff;
+    display:flex; align-items:center; gap:10px; padding:12px 13px; border:1.5px solid var(--line);
+    border-radius:14px; cursor:pointer; transition:all .15s; position:relative; background:#fff;
   }
   .svc input{position:absolute; opacity:0; width:1px; height:1px;}
-  .svc .radio{flex:0 0 20px; width:20px; height:20px; border-radius:50%; border:2px solid #C4D4E3; display:grid; place-items:center; transition:all .15s;}
+  .svc .radio{flex:0 0 20px; width:20px; height:20px; border-radius:50%; border:2px solid #C6D8CF; display:grid; place-items:center; transition:all .15s;}
   .svc .radio::after{content:""; width:8px; height:8px; border-radius:50%; background:#fff; transform:scale(0); transition:transform .15s;}
-  .svc input:checked ~ .radio{border-color:var(--blue-2); background:var(--blue-2);}
+  .svc input:checked ~ .radio{border-color:var(--emerald); background:var(--emerald);}
   .svc input:checked ~ .radio::after{transform:scale(1);}
-  .svc:has(input:checked){border-color:var(--blue-2); background:#F3FAFF; box-shadow:0 0 0 2px rgba(30,121,176,.1);}
-  .svc input:focus-visible ~ .radio{box-shadow:0 0 0 3px rgba(30,121,176,.25);}
+  .svc:has(input:checked){border-color:var(--emerald); background:#F2FBF7; box-shadow:0 0 0 2px rgba(5,150,105,.08);}
+  .svc input:focus-visible ~ .radio{box-shadow:0 0 0 4px rgba(5,150,105,.2);}
   .svc .s-body{flex:1; min-width:0;}
-  .svc .s-name{font-size:13.5px; font-weight:800; letter-spacing:-.2px; line-height:1.4;}
-  .svc .s-desc{font-size:11px; color:var(--muted); line-height:1.4;}
-  .svc .s-price{font-size:12.5px; font-weight:900; color:var(--blue); text-align:right; line-height:1.3; white-space:nowrap;}
-  .svc .s-price small{display:block; font-size:10px; color:#8196AA; font-weight:700;}
+  .svc .s-name{font-size:13.5px; font-weight:700; letter-spacing:-.02em; line-height:1.42; color:var(--ink);}
+  .svc .s-desc{font-size:11px; color:var(--muted); line-height:1.42;}
+  .svc .s-price{font-size:12.5px; font-weight:800; color:var(--emerald-dark); text-align:right; line-height:1.3; white-space:nowrap;}
+  .svc .s-price small{display:block; font-size:10px; color:#8CA097; font-weight:600;}
 
-  .qty-row{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F5FAFD; border:1px solid var(--line); border-radius:13px; padding:10px 12px;}
-  .qty-row .q-label{font-size:13px; font-weight:800; color:#2B425B;}
-  .qty-row .q-label small{display:block; font-size:10.5px; color:#8196AA; font-weight:600;}
-  .stepper{display:flex; align-items:center; gap:0; border:1px solid #C9DBEA; border-radius:10px; overflow:hidden; background:#fff;}
-  .stepper button{width:38px; height:38px; border:0; background:#fff; font-size:20px; font-weight:700; color:var(--blue); cursor:pointer; line-height:1;}
-  .stepper button:active{background:#EAF4FB;}
-  .stepper .q-val{min-width:56px; text-align:center; font-size:16px; font-weight:900; color:var(--ink);}
-  .stepper .q-unit{font-size:12px; font-weight:700; color:#6B8299; padding-right:8px;}
+  .qty-row{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F5FAF8; border:1px solid var(--line); border-radius:14px; padding:11px 12px;}
+  .qty-row .q-label{font-size:13px; font-weight:700; color:var(--ink);}
+  .qty-row .q-label small{display:block; font-size:10.5px; color:#8CA097; font-weight:600; margin-top:1px;}
+  .stepper{display:flex; align-items:center; gap:0; border:1px solid #CFE0D8; border-radius:11px; overflow:hidden; background:#fff;}
+  .stepper button{width:38px; height:38px; border:0; background:#fff; font-size:20px; font-weight:700; color:var(--emerald-dark); cursor:pointer; line-height:1;}
+  .stepper button:active{background:var(--emerald-soft);}
+  .stepper .q-val{min-width:52px; text-align:center; font-size:16px; font-weight:800; color:var(--ink);}
+  .stepper .q-unit{font-size:12px; font-weight:700; color:#7A9187; padding-right:9px;}
 
   .opt-list{display:grid; gap:6px; margin-top:8px;}
-  .opt{display:flex; align-items:center; gap:9px; padding:10px 11px; border:1px solid var(--line); border-radius:11px; cursor:pointer; background:#fff; transition:all .15s;}
+  .opt{display:flex; align-items:center; gap:9px; padding:11px 12px; border:1px solid var(--line); border-radius:12px; cursor:pointer; background:#fff; transition:all .15s;}
   .opt input{position:absolute; opacity:0; width:1px; height:1px;}
-  .opt .chkbox{flex:0 0 20px; width:20px; height:20px; border-radius:6px; border:2px solid #C4D4E3; display:grid; place-items:center; transition:all .15s;}
+  .opt .chkbox{flex:0 0 20px; width:20px; height:20px; border-radius:6px; border:2px solid #C6D8CF; display:grid; place-items:center; transition:all .15s;}
   .opt .chkbox svg{width:12px; height:12px; opacity:0; transform:scale(.5); transition:all .15s;}
-  .opt input:checked ~ .chkbox{background:var(--blue-2); border-color:var(--blue-2);}
+  .opt input:checked ~ .chkbox{background:var(--emerald); border-color:var(--emerald);}
   .opt input:checked ~ .chkbox svg{opacity:1; transform:scale(1);}
-  .opt:has(input:checked){border-color:#B8D8EE; background:#F3FAFF;}
-  .opt input:focus-visible ~ .chkbox{box-shadow:0 0 0 3px rgba(30,121,176,.25);}
-  .opt .o-name{flex:1; font-size:12.5px; font-weight:700; color:#2B425B;}
-  .opt .o-price{font-size:12px; font-weight:800; color:var(--blue);}
+  .opt:has(input:checked){border-color:#AFDCCC; background:#F2FBF7;}
+  .opt input:focus-visible ~ .chkbox{box-shadow:0 0 0 4px rgba(5,150,105,.2);}
+  .opt .o-name{flex:1; font-size:12.5px; font-weight:600; color:var(--ink-2);}
+  .opt .o-price{font-size:12px; font-weight:700; color:var(--emerald-dark);}
 
   .total-box{
-    background:linear-gradient(160deg,#0D3B66 0%, #145085 100%); color:#fff; border-radius:16px;
-    padding:16px 15px; margin-top:14px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(200px 150px at 100% 0%, rgba(16,185,129,.45), transparent 70%),
+      linear-gradient(160deg,#065F46 0%, #064E3B 100%);
+    color:#fff; border-radius:20px; padding:18px 16px; margin-top:2px; position:relative; overflow:hidden;
+    box-shadow:0 14px 30px rgba(6,78,59,.22);
   }
-  .total-box::after{content:""; position:absolute; right:-40px; top:-40px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle, rgba(255,210,63,.3), transparent 68%);}
-  .total-box .t-label{font-size:11.5px; color:#A9CBE3; font-weight:700; margin-bottom:2px;}
-  .total-box .t-amount{font-size:31px; font-weight:900; letter-spacing:-1px; color:var(--yellow); line-height:1.15;}
-  .total-box .t-amount small{font-size:14px; color:#D5EAF8; font-weight:700; letter-spacing:0;}
-  .total-box .t-break{font-size:11.5px; color:#B9D6EC; margin:6px 0 12px; line-height:1.55; white-space:pre-line;}
-  .total-box .t-zero{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:#123; background:var(--yellow); border-radius:999px; padding:3px 9px; margin-bottom:10px;}
-  .total-box .btn{min-height:48px; font-size:14.5px; margin:0;}
+  .total-box .t-label{font-size:11.5px; color:#A7D8C6; font-weight:600; margin-bottom:3px;}
+  .total-box .t-amount{font-size:34px; font-weight:800; letter-spacing:-.04em; color:#fff; line-height:1.12;}
+  .total-box .t-amount small{font-size:14px; color:#A7D8C6; font-weight:600; letter-spacing:0;}
+  .total-box .t-break{font-size:11.5px; color:#BFE3D4; margin:8px 0 13px; line-height:1.58; white-space:pre-line;}
+  .total-box .t-zero{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--emerald-deep); background:#fff; border-radius:999px; padding:4px 10px; margin-bottom:12px;}
+  .total-box .btn{min-height:50px; font-size:14.5px; border-radius:14px; margin:0; color:var(--emerald-deep); background:#fff; box-shadow:0 6px 16px rgba(0,0,0,.14); font-weight:800;}
 
   /* 정찰제 약속 */
-  .promise-list{display:grid; gap:8px;}
-  .promise{display:flex; gap:12px; align-items:flex-start; padding:14px 14px; border:1px solid var(--line); border-radius:15px; background:#fff;}
-  .promise .p-ico{flex:0 0 38px; width:38px; height:38px; border-radius:12px; background:var(--sky-soft); display:grid; place-items:center; font-size:18px;}
-  .promise h3{font-size:14.5px; margin:0 0 2px; font-weight:800; letter-spacing:-.2px;}
-  .promise p{font-size:12.5px; color:var(--muted); margin:0; line-height:1.55;}
+  .promise-list{display:grid; gap:9px;}
+  .promise{display:flex; gap:12px; align-items:flex-start; padding:15px 16px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:var(--shadow);}
+  .promise .p-ico{flex:0 0 40px; width:40px; height:40px; border-radius:13px; background:var(--emerald-soft); display:grid; place-items:center; font-size:18px;}
+  .promise h3{font-size:14.5px; margin:0 0 2px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
+  .promise p{font-size:12.5px; color:var(--muted); margin:0; line-height:1.58;}
 
   /* 작업 과정 */
+  #work{background:var(--bg); margin-top:8px;}
   .work-flow{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;}
-  .wf{background:#fff; border:1px solid var(--line); border-radius:13px; padding:12px 6px; text-align:center;}
-  .wf .wf-n{width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; font-size:11.5px; font-weight:900; display:grid; place-items:center; margin:0 auto 7px;}
-  .wf b{display:block; font-size:12px; font-weight:900; margin-bottom:2px; letter-spacing:-.3px;}
-  .wf span{font-size:10px; color:var(--muted); line-height:1.4; display:block;}
+  .wf{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 5px; text-align:center; box-shadow:0 2px 10px rgba(15,27,22,.03);}
+  .wf .wf-n{width:26px; height:26px; border-radius:50%; background:var(--emerald-soft); color:var(--emerald-dark); font-size:11.5px; font-weight:800; display:grid; place-items:center; margin:0 auto 7px;}
+  .wf b{display:block; font-size:12px; font-weight:800; margin-bottom:2px; letter-spacing:-.03em; color:var(--ink);}
+  .wf span{font-size:10px; color:var(--muted); line-height:1.42; display:block;}
 
   /* 후기 */
-  .review{background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px; margin-bottom:9px; box-shadow:0 4px 14px rgba(13,59,102,.04);}
+  .review{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:10px; box-shadow:var(--shadow);}
   .review .r-top{display:flex; align-items:center; gap:6px; margin-bottom:6px;}
-  .review .stars{color:#F0A500; font-size:12px; letter-spacing:1px;}
-  .review .r-who{font-size:11px; color:var(--muted); font-weight:700;}
-  .review p{font-size:13px; margin:0; line-height:1.6; color:#2B425B;}
-  .review .r-tag{font-size:10.5px; font-weight:800; color:#145A8E; background:var(--sky-soft); border-radius:5px; padding:2px 6px; display:inline-block; margin-top:8px;}
+  .review .stars{color:#E0A33C; font-size:12px; letter-spacing:1px;}
+  .review .r-who{font-size:11px; color:var(--muted); font-weight:600;}
+  .review p{font-size:13px; margin:0; line-height:1.65; color:var(--ink-2);}
+  .review .r-tag{font-size:10.5px; font-weight:700; color:var(--emerald-dark); background:var(--emerald-soft); border-radius:6px; padding:2px 7px; display:inline-block; margin-top:9px;}
 
   /* 신청 폼 */
-  #form{background:#F2F8FC; margin-top:36px; padding-top:38px; padding-bottom:20px;}
-  .form-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 16px; box-shadow:0 10px 26px rgba(13,59,102,.08);}
-  .field{margin-bottom:12px;}
-  .field label{display:block; font-size:12.5px; font-weight:800; color:#2B425B; margin-bottom:5px;}
+  #form{background:var(--bg); margin-top:8px; padding-top:46px; padding-bottom:34px;}
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:20px 18px; box-shadow:var(--shadow);}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:13px; font-weight:700; color:var(--ink-2); margin-bottom:6px;}
   .field .req{color:#E5484D;}
   .field input[type=text], .field input[type=tel], .field input[type=date], .field select, .field textarea{
-    width:100%; border:1px solid #D3E1EC; border-radius:12px; padding:13px;
+    width:100%; border:1.5px solid #E0EAE5; border-radius:14px; padding:14px;
     font-size:15px; color:var(--ink); font-family:inherit; background:#fff; outline:none;
+    letter-spacing:-.02em;
     transition:border-color .15s, box-shadow .15s; appearance:none; -webkit-appearance:none;
   }
   .field select{
-    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235B6E83' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 13px center; padding-right:36px;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364746C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
   }
-  .field textarea{min-height:76px; resize:vertical; line-height:1.55;}
-  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--blue-2); box-shadow:0 0 0 3px rgba(30,121,176,.14);}
-  .agree{display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:#3B526A; line-height:1.5; margin:2px 0 12px;}
-  .agree input{flex:0 0 18px; width:18px; height:18px; margin:2px 0 0; accent-color:var(--blue-2);}
-  .agree b{font-weight:800; color:#2B425B;}
-  .agree .sub{display:block; font-size:11px; color:#8196AA; margin-top:2px; line-height:1.55;}
+  .field textarea{min-height:80px; resize:vertical; line-height:1.58;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--emerald); box-shadow:0 0 0 4px rgba(5,150,105,.12);}
+  .agree{display:flex; gap:9px; align-items:flex-start; font-size:12.5px; color:var(--ink-2); line-height:1.55; margin:2px 0 14px;}
+  .agree input{flex:0 0 18px; width:18px; height:18px; margin:2px 0 0; accent-color:var(--emerald);}
+  .agree b{font-weight:700; color:var(--ink);}
+  .agree .sub{display:block; font-size:11px; color:#8CA097; margin-top:2px; line-height:1.55;}
   .form-err{font-size:12.5px; color:#E5484D; font-weight:700; margin:0 0 10px;}
-  .result{background:#fff; border:1.5px solid var(--blue-2); border-radius:18px; padding:20px 15px; text-align:center;}
-  .result .r-ok{width:46px; height:46px; border-radius:50%; background:var(--sky-soft); display:grid; place-items:center; margin:0 auto 10px; font-size:23px;}
-  .result strong{display:block; font-size:17px; font-weight:900; margin-bottom:5px;}
-  .result p{font-size:12.8px; color:var(--muted); margin:0 0 12px; line-height:1.6;}
+  .result{background:#fff; border:1.5px solid var(--emerald); border-radius:22px; padding:22px 16px; text-align:center; box-shadow:var(--shadow);}
+  .result .r-ok{width:46px; height:46px; border-radius:50%; background:var(--emerald-soft); display:grid; place-items:center; margin:0 auto 10px; font-size:23px;}
+  .result strong{display:block; font-size:17px; font-weight:800; margin-bottom:5px; letter-spacing:-.03em; color:var(--ink);}
+  .result p{font-size:12.8px; color:var(--muted); margin:0 0 13px; line-height:1.6;}
   .result .r-btns{display:grid; gap:8px;}
-  .result .btn{min-height:48px; font-size:14.5px;}
-  .result-preview{text-align:left; font-size:11.5px; color:#3B526A; background:#F4F9FC; border-radius:10px; padding:10px 11px; white-space:pre-wrap; margin-top:12px !important; line-height:1.55;}
+  .result .btn{min-height:50px; font-size:14.5px; border-radius:14px;}
+  .result-preview{text-align:left; font-size:11.5px; color:var(--ink-2); background:#F4F9F6; border-radius:12px; padding:12px; white-space:pre-wrap; margin-top:14px !important; line-height:1.58;}
 
-  footer{background:#0D3B66; color:#8FAFD0; font-size:11.5px; line-height:1.7; padding:24px 20px 26px;}
+  footer{background:#0A1D15; color:#93AFA2; font-size:11.5px; line-height:1.75; padding:28px 20px 28px;}
   footer b{color:#fff; font-weight:800;}
-  footer p{margin:0 0 5px;}
-  footer .f-line{height:1px; background:rgba(255,255,255,.1); margin:11px 0;}
+  footer p{margin:0 0 6px;}
+  footer .f-line{height:1px; background:rgba(255,255,255,.1); margin:13px 0;}
 
-  /* 하단 고정 바 */
+  /* 하단 플로팅 바 */
   .bottom-bar{
-    position:fixed; left:50%; bottom:0; transform:translateX(-50%);
-    width:100%; max-width:480px; z-index:80;
-    display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:7px;
-    padding:9px 10px calc(9px + env(safe-area-inset-bottom, 0px));
-    background:rgba(255,255,255,.97); border-top:1px solid var(--line);
-    box-shadow:0 -8px 24px rgba(13,59,102,.10);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    position:fixed; left:50%; transform:translateX(-50%);
+    bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+    width:calc(100% - 24px); max-width:456px; z-index:80;
+    display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:7px; padding:8px;
+    background:rgba(255,255,255,.94); border:1px solid rgba(15,27,22,.08); border-radius:22px;
+    box-shadow:0 12px 34px rgba(15,27,22,.14);
+    backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
   }
   .bar-btn{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    min-height:50px; border-radius:12px; font-size:12.5px; font-weight:800; color:#2B425B;
-    background:#F1F6FA; border:1px solid var(--line); letter-spacing:-.2px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:50px; border-radius:15px; font-size:12.5px; font-weight:700; color:var(--ink-2);
+    background:#F1F6F3; border:0; letter-spacing:-.02em;
   }
   .bar-btn .b-ico{font-size:15px; line-height:1;}
-  .bar-btn.primary{background:linear-gradient(180deg,#FFE270 0%, var(--yellow) 60%, #E8BC2A 100%); border-color:#E0B01E; color:#1D2A12; box-shadow:0 6px 16px rgba(255,210,63,.35);}
+  .bar-btn.primary{background:linear-gradient(135deg,#12B886 0%, var(--emerald) 55%, var(--emerald-dark) 100%); color:#fff; font-size:14px; font-weight:800; box-shadow:0 6px 16px rgba(5,150,105,.30);}
   .bar-btn.primary .b-ico{display:none;}
 
-  @media (max-width:350px){ .work-flow{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:360px){ .work-flow{grid-template-columns:repeat(2,1fr);} .hero h1{font-size:29px;} h2{font-size:23px;} }
+  @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto !important; transition:none !important;} }
 </style>
 </head>
 <body>
@@ -255,19 +273,22 @@
     <h1>추가요금 없는<br><span class="hl">정찰제 견적</span></h1>
     <p class="sub">에어컨 분해세척 · 입주청소 · 시스템에어컨<br><b>3단계</b>만 고르면 30초 만에 예상 금액이 나옵니다.</p>
     <div class="hero-cta">
-      <a class="btn btn-yellow" href="#calc">30초 견적 계산하기</a>
-      <a class="btn btn-outline" id="heroCall" href="tel:010-0000-0000">📞 전화로 바로 문의</a>
+      <a class="btn btn-primary" href="#calc">30초 견적 계산하기</a>
+      <a class="btn btn-soft" id="heroCall" href="tel:010-0000-0000">📞 전화로 바로 문의</a>
     </div>
     <div class="hero-points">
       <span><b>0원</b>추가요금</span>
       <span><b>당일</b>예약 가능</span>
       <span><b>30일</b>재방문 보증</span>
     </div>
+    <figure class="hero-visual">
+      <img src="assets/thumb-local.png" alt="깨끗한 화이트 거실과 벽걸이 에어컨 이미지" width="1024" height="1024" loading="eager">
+    </figure>
   </section>
 
   <!-- 3단계 간편 견적 계산기 -->
   <section id="calc">
-    <div class="sec-head" style="margin-bottom:16px;">
+    <div class="sec-head" style="margin-bottom:18px;">
       <span class="kicker">3단계 간편 견적</span>
       <h2>가격 먼저 확인하고<br>예약하세요.</h2>
       <p class="sec-desc">1) 서비스 선택 → 2) 수량·옵션 → 3) 연락처. 계산 결과는 아래 견적서에 그대로 담깁니다.</p>
@@ -334,17 +355,17 @@
           <div class="t-amount"><span id="totalAmount">60,000</span><small>원</small></div>
           <div class="t-break" id="totalBreak">벽걸이 에어컨 분해세척 1대 · 옵션 0개</div>
           <span class="t-zero">✓ 현장 추가요금 0원</span>
-          <button type="button" class="btn btn-yellow" id="applyEstimate">이 견적대로 예약 신청하기 ↓</button>
+          <button type="button" class="btn" id="applyEstimate">이 견적대로 예약 신청하기 ↓</button>
         </div>
       </div>
     </div>
-    <p style="font-size:11px; color:#8196AA; margin:10px 0 0; line-height:1.6;">※ 표시 금액은 예상 견적이며, 실제 금액은 현장 확인 후에도 변동되지 않습니다. (정찰제) / 소요 시간은 현장 상황에 따라 달라질 수 있습니다.</p>
+    <p style="font-size:11px; color:#8CA097; margin:12px 0 0; line-height:1.65;">※ 표시 금액은 예상 견적이며, 실제 금액은 현장 확인 후에도 변동되지 않습니다. (정찰제) / 소요 시간은 현장 상황에 따라 달라질 수 있습니다.</p>
   </section>
 
   <!-- 정찰제 약속 -->
   <section id="promise">
     <div class="sec-head">
-      <span class="kicker navy">정찰제 약속 3가지</span>
+      <span class="kicker dark">정찰제 약속 3가지</span>
       <h2>견적대로만 받습니다.</h2>
     </div>
     <div class="promise-list">
@@ -393,13 +414,13 @@
       <p>“이사 전날 늦게 예약했는데 당일로 잡아 주셨고, 사진으로 한 번 더 확인해 주셔서 안심했어요.”</p>
       <span class="r-tag">#입주청소 #당일예약</span>
     </div>
-    <p style="font-size:11px; color:#8196AA; margin:10px 0 0;">※ 후기는 샘플용 가상 예시입니다.</p>
+    <p style="font-size:11px; color:#8CA097; margin:10px 0 0;">※ 후기는 샘플용 가상 예시입니다.</p>
   </section>
 
   <!-- 신청 폼 -->
   <section id="form">
-    <div class="sec-head" style="margin-bottom:16px;">
-      <span class="kicker yellow">STEP 3 · 견적 · 예약 신청</span>
+    <div class="sec-head" style="margin-bottom:18px;">
+      <span class="kicker dark">STEP 3 · 견적 · 예약 신청</span>
       <h2>연락처만 남기면<br>예약이 끝납니다.</h2>
       <p class="sec-desc">신청 후 <b>1시간 이내</b>(영업시간 기준) 전화드려 방문 시간을 확정합니다.</p>
     </div>
@@ -445,7 +466,7 @@
       </label>
 
       <p class="form-err" id="formErr" role="alert" hidden></p>
-      <button class="btn btn-blue" type="submit">예약 · 견적 신청하기</button>
+      <button class="btn btn-primary" type="submit">예약 · 견적 신청하기</button>
     </form>
 
     <div class="result" id="result" hidden role="status" aria-live="polite">
@@ -453,15 +474,15 @@
       <strong>신청 내용이 준비됐어요!</strong>
       <p>아래 버튼을 누르면 작성하신 내용이 문자로 열립니다.<br>문자를 보내주시면 확인 후 바로 연락드릴게요.</p>
       <div class="r-btns">
-        <a class="btn btn-blue" id="smsLink" href="#">문자로 신청 보내기</a>
+        <a class="btn btn-primary" id="smsLink" href="#">문자로 신청 보내기</a>
         <a class="btn btn-ghost" id="callLink" href="tel:010-0000-0000">전화로 바로 문의하기</a>
         <button type="button" class="btn btn-ghost" id="copyBtn">내용 복사하기</button>
       </div>
       <p class="result-preview" id="resultPreview"></p>
     </div>
 
-    <p style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:14px;">
-      전화 문의 <b data-fill="phone" style="color:var(--blue);">010-0000-0000</b> · 문자 문의 <b style="color:var(--blue);" data-fill="phone2">010-0000-0000</b>
+    <p style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:16px;">
+      전화 문의 <b data-fill="phone" style="color:var(--emerald-dark);">010-0000-0000</b> · 문자 문의 <b style="color:var(--emerald-dark);" data-fill="phone2">010-0000-0000</b>
     </p>
   </section>
 
@@ -474,7 +495,7 @@
   </footer>
 </div>
 
-<!-- 하단 고정 바 -->
+<!-- 하단 플로팅 바 -->
 <nav class="bottom-bar" aria-label="빠른 문의">
   <a class="bar-btn" id="barCall" href="tel:010-0000-0000"><span class="b-ico" aria-hidden="true">📞</span>전화 문의</a>
   <a class="bar-btn" id="barSms" href="sms:010-0000-0000"><span class="b-ico" aria-hidden="true">✉️</span>문자 문의</a>
